@@ -703,7 +703,7 @@
 <script>
 const RATE = 199.77;
 
-const APP_VERSION = "20261215-v6";
+const APP_VERSION = "20261215-v7";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
@@ -844,14 +844,25 @@ function closeBigModal() {
   document.getElementById("bigModal").classList.remove("open");
 }
 
-let curAudio = null;
 function speakCn(txt, idx) {
   try {
-    if (curAudio) { curAudio.pause(); curAudio = null; }
+    let player = document.getElementById("ttsPlayer");
+    if (!player) {
+      player = document.createElement("audio");
+      player.id = "ttsPlayer";
+      player.setAttribute("playsinline", "");
+      player.preload = "auto";
+      document.body.appendChild(player);
+    }
     if (typeof idx === "number" && idx >= 0) {
-      showToast("🔊 중국어 재생 중...");
-      curAudio = new Audio("audio/" + idx + ".mp3");
-      curAudio.play().catch(() => speakTtsFallback(txt));
+      showToast("🔊 중국어 재생 중... (무음모드 해제 확인)");
+      player.pause();
+      player.currentTime = 0;
+      player.src = "audio/" + idx + ".mp3";
+      const p = player.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => speakTtsFallback(txt));
+      }
       return;
     }
   } catch (e) {}
