@@ -555,7 +555,10 @@
 
     <div class="sec-head">
       <h2 class="sec-title">출발 전 준비물 체크리스트</h2>
-      <span class="sec-badge" id="chkCount">0/12 완료</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button id="chkRestoreBtn" onclick="restoreChecks()" title="지운 준비물 다시 불러오기" style="display:inline-flex;align-items:center;gap:3px;background:#ffffff;border:1px solid #cbd5e1;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;color:#334155;cursor:pointer;">🔄</button>
+        <span class="sec-badge" id="chkCount">0/12 완료</span>
+      </div>
     </div>
     <div class="card">
       <div class="prog-bar"><div class="prog-fill" id="chkFill"></div></div>
@@ -703,7 +706,7 @@
 <script>
 const RATE = 199.77;
 
-const APP_VERSION = "20261215-v8";
+const APP_VERSION = "20261215-v9";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
@@ -899,7 +902,27 @@ function getCustomChecks() {
   catch { return []; }
 }
 function getHiddenDefaults() {
-  try { return JSON.parse(localStorage.getItem("chk_hidden_defaults") || "[]"); }
+  try { return JSON.parse(localStorage.getItem("chk_hidden_defaults") || "[]"); } catch { return []; }
+}
+function getDeletedCustomChecks() {
+  try { return JSON.parse(localStorage.getItem("chk_deleted_custom") || "[]"); } catch { return []; }
+}
+function restoreChecks() {
+  const h = getHiddenDefaults();
+  const dc = getDeletedCustomChecks();
+  if (!h.length && !dc.length) {
+    showToast("지워진 준비물이 없어요");
+    return;
+  }
+  localStorage.removeItem("chk_hidden_defaults");
+  if (dc.length) {
+    const c = getCustomChecks().concat(dc);
+    localStorage.setItem("chk_custom_items", JSON.stringify(c));
+    localStorage.removeItem("chk_deleted_custom");
+  }
+  renderChecks();
+  showToast("🔄 지운 준비물을 다시 불러왔어요");
+}
   catch { return []; }
 }
 function renderChecks() {
@@ -940,9 +963,14 @@ function renderChecks() {
         localStorage.setItem("chk_hidden_defaults", JSON.stringify(h));
       } else {
         const c = getCustomChecks();
-        c.splice(item.idx, 1);
+        const removed = c.splice(item.idx, 1);
         localStorage.setItem("chk_custom_items", JSON.stringify(c));
         localStorage.removeItem(item.key);
+        if (removed.length) {
+          const dc = getDeletedCustomChecks();
+          dc.push(removed[0]);
+          localStorage.setItem("chk_deleted_custom", JSON.stringify(dc));
+        }
       }
       renderChecks();
     };
@@ -950,6 +978,13 @@ function renderChecks() {
   });
   const total = items.length;
   document.getElementById("chkCount").textContent = `${done}/${total} 완료`;
+  const restBtn = document.getElementById("chkRestoreBtn");
+  if (restBtn) {
+    const delCnt = hidden.length + getDeletedCustomChecks().length;
+    restBtn.textContent = delCnt > 0 ? `🔄 복원 (${delCnt})` : "🔄";
+    restBtn.style.borderColor = delCnt > 0 ? "#dc2626" : "#cbd5e1";
+    restBtn.style.color = delCnt > 0 ? "#dc2626" : "#334155";
+  }
   document.getElementById("chkFill").style.width = total ? `${Math.round((done / total) * 100)}%` : "0%";
 }
 function addCheckItem() {
