@@ -703,7 +703,7 @@
 <script>
 const RATE = 199.77;
 
-const APP_VERSION = "20261215-v4";
+const APP_VERSION = "20261215-v5";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
@@ -849,6 +849,7 @@ function speakCn(txt, idx) {
   try {
     if (curAudio) { curAudio.pause(); curAudio = null; }
     if (typeof idx === "number" && idx >= 0) {
+      showToast("🔊 중국어 재생 중...");
       curAudio = new Audio("audio/" + idx + ".mp3");
       curAudio.play().catch(() => speakTtsFallback(txt));
       return;
@@ -1029,6 +1030,7 @@ function renderPhrases() {
   const listEl = document.getElementById("phraseList");
   listEl.innerHTML = "";
   PHRASES.filter(p => currentPhraseCat === "전체" || p.cat === currentPhraseCat).forEach(p => {
+    const pIdx = PHRASES.indexOf(p);
     const c = document.createElement("div");
     c.className = "card";
     c.innerHTML = `
