@@ -691,7 +691,7 @@
     <div id="bigExtra" style="font-size:14px;color:#475569;margin-bottom:16px;"></div>
     <img id="bigImg" style="display:none;max-width:100%;max-height:62vh;border-radius:12px;margin:0 auto 14px;">
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-      <button class="btn-red" id="bigSpeakBtn" onclick="if(bigTextToCopy)speakCn(bigTextToCopy)">🔊 말하기</button>
+      <button class="btn-red" id="bigSpeakBtn" onclick="if(bigTextToCopy)speakCn(bigTextToCopy, bigTextIdx)">🔊 말하기</button>
       <button class="btn-ghost" id="bigCopyBtn" onclick="copyBigText()">복사하기</button>
       <button class="btn-dark" onclick="closeBigModal()">닫기</button>
     </div>
@@ -703,7 +703,7 @@
 <script>
 const RATE = 199.77;
 
-const APP_VERSION = "20261215-v3";
+const APP_VERSION = "20261215-v4";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
@@ -844,7 +844,19 @@ function closeBigModal() {
   document.getElementById("bigModal").classList.remove("open");
 }
 
-function speakCn(txt) {
+let curAudio = null;
+function speakCn(txt, idx) {
+  try {
+    if (curAudio) { curAudio.pause(); curAudio = null; }
+    if (typeof idx === "number" && idx >= 0) {
+      curAudio = new Audio("audio/" + idx + ".mp3");
+      curAudio.play().catch(() => speakTtsFallback(txt));
+      return;
+    }
+  } catch (e) {}
+  speakTtsFallback(txt);
+}
+function speakTtsFallback(txt) {
   if (!("speechSynthesis" in window)) {
     showToast("이 브라우저에서는 음성 읽기를 지원하지 않아요");
     return;
@@ -1033,8 +1045,8 @@ function renderPhrases() {
     c.querySelector(".phrase-cn").textContent = p.cn;
     c.querySelector(".phrase-py").textContent = p.py;
     const btns = c.querySelectorAll("button");
-    btns[0].onclick = () => showBigText(p.ko, p.cn, p.py);
-    btns[1].onclick = () => speakCn(p.cn);
+    btns[0].onclick = () => showBigText(p.ko, p.cn, p.py, pIdx);
+    btns[1].onclick = () => speakCn(p.cn, pIdx);
     btns[2].onclick = () => copyText(p.cn);
     listEl.appendChild(c);
   });
