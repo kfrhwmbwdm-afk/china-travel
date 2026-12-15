@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="apple-mobile-web-app-title" content="중국여행">
+<title>중국 여행 전용앱</title>
+<style>
+  :root {
+    --bg: #F6F2E9;
+    --surface: #FFFFFF;
+    --surface-2: #EFE9DC;
+    --ink: #171D29;
+    --muted: #6C7484;
+    --line: rgba(23, 29, 41, 0.09);
+    --red: #D83B2D;
+    --red-soft: rgba(216, 59, 45, 0.11);
+    --amber: #D98A1B;
+    --blue: #1677FF;
+    --green: #07C160;
+    --orange: #FF6B1A;
+    --shadow: 0 8px 24px rgba(23, 29, 41, 0.06);
+    --tab-h: 64px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11151E;
+      --surface: #1A202D;
+      --surface-2: #232B3B;
+      --ink: #F2F4F8;
+      --muted: #9BA3B4;
+      --line: rgba(255, 255, 255, 0.10);
+      --red: #F05446;
+      --red-soft: rgba(240, 84, 70, 0.16);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  body {
+    padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 22px);
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 14px;
+  }
+  .tab-panel { display: none; padding-top: 12px; }
+  .tab-panel.active { display: block; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 22px 18px 18px;
+    color: #FFFFFF;
+    background:
+      radial-gradient(circle at 86% 18%, rgba(255, 200, 92, 0.32), transparent 36%),
+      linear-gradient(135deg, #13213C 0%, #1F3968 55%, #3B234A 100%);
+    box-shadow: 0 14px 32px rgba(19, 33, 60, 0.25);
+    margin-bottom: 14px;
+  }
+  .hero-skyline {
+    position: absolute;
+    right: -8px; bottom: -2px;
+    width: 170px; height: 110px;
+    opacity: 0.24;
+    pointer-events: none;
+  }
+  .hero-cn {
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFD166;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+  .hero-title {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin: 0 0 6px;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.84);
+    margin: 0 0 14px;
+  }
+  .rate-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Quick 4 buttons */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 18px;
+  }
+  .quick-btn {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .quick-ico {
+    width: 38px; height: 38px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: #fff;
+  }
+
+  /* Section title */
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 18px 2px 10px;
+  }
+  .sec-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0;
+  }
+  .sec-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* App launchers */
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (min-width: 560px) {
+    .app-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .app-card {
+    border-radius: 16px;
+    padding: 14px 13px;
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    border: none;
+    text-align: left;
+    font-family: inherit;
+  }
+  .app-card .cn { font-size: 19px; font-weight: 800; opacity: 0.95; }
+  .app-card .ko { font-size: 14px; font-weight: 800; margin-top: 2px; }
+  .app-card .desc { font-size: 11px; opacity: 0.88; }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+
+  /* Checklist */
+  .prog-bar {
+    height: 7px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--amber));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .chk-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 2px;
+    border-bottom: 1px solid var(--line);
+  }
+  .chk-row:last-of-type { border-bottom: none; }
+  .chk-box {
+    width: 23px; height: 23px;
+    border-radius: 7px;
+    border: 2px solid var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .chk-box.on {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .chk-txt {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chk-txt.on {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .chk-del {
+    background: none; border: none; color: var(--muted);
+    font-size: 15px; padding: 4px 6px; cursor: pointer;
+  }
+  .add-row {
+    display: flex; gap: 8px; margin-top: 12px;
+  }
+  .input {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 14px;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .btn-dark {
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    border-radius: 12px;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    min-height: 42px;
+  }
+  .btn-red {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-ghost {
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  }
+
+  /* Place card */
+  .place-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 800;
+    padding: 3px 8px; border-radius: 7px;
+    background: var(--red-soft); color: var(--red);
+    margin-bottom: 6px;
+  }
+  .place-ko { font-size: 16px; font-weight: 800; margin: 0 0 4px; }
+  .place-cn { font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 0 3px; }
+  .place-addr { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; word-break: break-all; }
+  .place-note { font-size: 12px; color: var(--amber); font-weight: 700; margin: 0 0 10px; }
+  .btn-row {
+    display: flex; flex-wrap: wrap; gap: 7px;
+  }
+
+  /* Phrase chips & cards */
+  .chips {
+    display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--ink); color: var(--bg); border-color: var(--ink);
+  }
+  .phrase-ko { font-size: 14.5px; font-weight: 800; margin-bottom: 4px; }
+  .phrase-cn { font-size: 18px; font-weight: 800; color: var(--red); margin-bottom: 4px; line-height: 1.35; }
+  .phrase-py { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+
+  /* Currency */
+  .calc-box {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
+    margin: 12px 0;
+  }
+  .calc-field {
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+  }
+  .calc-label { font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
+  .calc-input {
+    width: 100%; border: none; background: transparent;
+    font-size: 20px; font-weight: 800; color: var(--ink);
+    font-family: "JetBrains Mono", monospace;
+    outline: none;
+  }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+
+  /* Vault / QR */
+  .qr-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    margin-top: 12px;
+  }
+  .qr-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+  }
+  .qr-item img {
+    width: 100%; height: 140px; object-fit: cover; display: block; cursor: pointer;
+  }
+  .qr-cap {
+    padding: 7px 9px;
+    font-size: 12px; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+
+  /* Bottom Tabs */
+  .tab-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    z-index: 40;
+  }
+  @media (prefers-color-scheme: dark) {
+    .tab-bar { background: rgba(20, 25, 36, 0.94); }
+  }
+  .tab-btn {
+    border: none; background: none; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 11px; font-weight: 700; padding: 4px 0; cursor: pointer;
+    font-family: inherit;
+  }
+  .tab-btn .t-ico { font-size: 19px; line-height: 1.2; }
+  .tab-btn.active { color: var(--red); }
+
+  /* Modal / Big View */
+  .modal-bg {
+    position: fixed; inset: 0;
+    background: rgba(10, 14, 22, 0.78);
+    display: none; align-items: center; justify-content: center;
+    padding: 18px; z-index: 90;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 440px;
+    background: #1B2230; color: #FFFFFF;
+    border-radius: 22px; padding: 20px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+  }
+  .big-card {
+    width: 100%; max-width: 520px;
+    background: #FFFFFF; color: #11151E;
+    border-radius: 24px; padding: 26px 22px;
+    text-align: center;
+  }
+  .big-cn {
+    font-size: 28px; font-weight: 900; line-height: 1.35; margin: 10px 0 12px;
+    word-break: break-all;
+  }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 18px);
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(22, 29, 43, 0.94); color: #fff;
+    padding: 9px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: all 0.2s ease;
+    z-index: 100; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .lock-screen {
+    position: fixed; inset: 0; z-index: 200;
+    background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .lock-screen.hidden { display: none; }
+  .lock-box {
+    width: 100%; max-width: 340px; text-align: center;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 24px; padding: 26px 20px; box-shadow: var(--shadow);
+  }
+  .pin-dots { display: flex; justify-content: center; gap: 14px; margin: 18px 0; }
+  .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--muted); }
+  .pin-dot.fill { background: var(--red); border-color: var(--red); }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .k-btn {
+    height: 54px; border-radius: 14px; border: 1px solid var(--line);
+    background: var(--surface-2); color: var(--ink);
+    font-size: 20px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .k-btn:active { opacity: 0.7; }
+
+</style>
+</head>
+<body>
+
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-box">
+    <div style="font-size:32px;margin-bottom:6px;">🇨🇳</div>
+    <div style="font-size:19px;font-weight:900;">중국 여행 전용앱</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:4px;">비밀번호 4자리를 입력하세요 (최초 1회)</div>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div id="pinErr" style="font-size:12.5px;color:var(--red);min-height:18px;font-weight:700;"></div>
+    <div class="keypad">
+      <button class="k-btn" onclick="pressPin('1')">1</button>
+      <button class="k-btn" onclick="pressPin('2')">2</button>
+      <button class="k-btn" onclick="pressPin('3')">3</button>
+      <button class="k-btn" onclick="pressPin('4')">4</button>
+      <button class="k-btn" onclick="pressPin('5')">5</button>
+      <button class="k-btn" onclick="pressPin('6')">6</button>
+      <button class="k-btn" onclick="pressPin('7')">7</button>
+      <button class="k-btn" onclick="pressPin('8')">8</button>
+      <button class="k-btn" onclick="pressPin('9')">9</button>
+      <button class="k-btn" style="font-size:13px;" onclick="clearPin()">지우기</button>
+      <button class="k-btn" onclick="pressPin('0')">0</button>
+      <button class="k-btn" style="font-size:15px;" onclick="backPin()">⌫</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="wrap">
+  <!-- HOME TAB -->
+  <section id="tab-home" class="tab-panel active">
+    <div class="hero">
+      <svg class="hero-skyline" viewBox="0 0 200 120" fill="currentColor">
+        <rect x="20" y="50" width="16" height="70" rx="2"/>
+        <rect x="44" y="20" width="8" height="100"/>
+        <circle cx="48" cy="48" r="10"/>
+        <circle cx="48" cy="78" r="14"/>
+        <rect x="75" y="42" width="24" height="78" rx="3"/>
+        <polygon points="122,120 132,12 146,12 154,120"/>
+        <rect x="164" y="34" width="22" height="86" rx="3"/>
+      </svg>
+      <div class="hero-cn">你好, 中国!</div>
+      <h1 class="hero-title">중국에서, 막히지 않게.</h1>
+      <p class="hero-sub">주소 보여주기 · 결제 · 회화 · 입국 QR까지 한 번에</p>
+      <div class="rate-pill" onclick="switchTab('pay')">
+        <span>💳</span>
+        <span>1위안 ≈ 199.8원 (2026-12-15 기준)</span>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <button class="quick-btn" onclick="switchTab('places')">
+        <span class="quick-ico" style="background:#E53935;">📍</span>
+        <span>장소·주소</span>
+      </button>
+      <button class="quick-btn" onclick="switchTab('vault')">
+        <span class="quick-ico" style="background:#0EA57A;">🪪</span>
+        <span>입국 QR</span>
+      </button>
+      <button class="quick-btn" onclick="switchTab('phrases')">
+        <span class="quick-ico" style="background:#E6A11C;">💬</span>
+        <span>중국어 회화</span>
+      </button>
+      <button class="quick-btn" onclick="switchTab('pay')">
+        <span class="quick-ico" style="background:#2563EB;">💳</span>
+        <span>결제·환율</span>
+      </button>
+    </div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">앱 바로 열기</h2>
+      <span class="sec-badge">설치된 앱 실행</span>
+    </div>
+    <div class="app-grid">
+      <a class="app-card" style="background:linear-gradient(135deg,#FF7A1A,#F2541B);" href="diditaxi://" onclick="trackAppOpen('didi')">
+        <span class="cn">滴滴</span>
+        <span class="ko">디디택시</span>
+        <span class="desc">앱 바로 열기</span>
+      </a>
+      <a class="app-card" style="background:linear-gradient(135deg,#1882FF,#0A5CE6);" href="alipay://" onclick="trackAppOpen('alipay')">
+        <span class="cn">支付宝</span>
+        <span class="ko">알리페이</span>
+        <span class="desc">앱 바로 열기</span>
+      </a>
+      <a class="app-card" style="background:linear-gradient(135deg,#15C76A,#07A351);" href="weixin://" onclick="trackAppOpen('wechat')">
+        <span class="cn">微信</span>
+        <span class="ko">위챗페이</span>
+        <span class="desc">앱 바로 열기</span>
+      </a>
+      <a class="app-card" style="background:linear-gradient(135deg,#0EA5E9,#0284C7);" href="iosamap://" onclick="trackAppOpen('amap')">
+        <span class="cn">高德地图</span>
+        <span class="ko">고덕지도</span>
+        <span class="desc">길찾기 · 바로 열기</span>
+      </a>
+    </div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">출발 전 준비물 체크리스트</h2>
+      <span class="sec-badge" id="chkCount">0/12 완료</span>
+    </div>
+    <div class="card">
+      <div class="prog-bar"><div class="prog-fill" id="chkFill"></div></div>
+      <div id="chkList"></div>
+      <div class="add-row">
+        <input class="input" id="chkInput" placeholder="준비물 직접 추가 (예: 보냉백, 아이스팩)">
+        <button class="btn-dark" onclick="addCheckItem()">추가</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLACES TAB -->
+  <section id="tab-places" class="tab-panel">
+    <div class="sec-head">
+      <h2 class="sec-title">저장된 중국 장소 · 주소</h2>
+      <span class="sec-badge">기사님께 바로 보여주기</span>
+    </div>
+    <div id="placesList"></div>
+
+    <div class="card">
+      <div class="place-ko" style="margin-bottom:10px;">+ 새 장소 추가</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <input class="input" id="pKo" placeholder="장소 이름 (예: 상하이 와이탄 호텔)">
+        <input class="input" id="pCn" placeholder="중국어 이름 (예: 24K国际连锁酒店)">
+        <input class="input" id="pAddr" placeholder="중국어 주소 (기사님 보여줄 주소)">
+        <input class="input" id="pNote" placeholder="메모 (전화번호, 위챗 등 선택)">
+        <button class="btn-red" onclick="addPlace()">장소 저장하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHRASES TAB -->
+  <section id="tab-phrases" class="tab-panel">
+    <div class="sec-head">
+      <h2 class="sec-title">상황별 중국어 회화</h2>
+      <span class="sec-badge">눌러서 크게 보여주기</span>
+    </div>
+    <div class="chips" id="phraseCats"></div>
+    <div id="phraseList"></div>
+  </section>
+
+  <!-- PAY & FX TAB -->
+  <section id="tab-pay" class="tab-panel">
+    <div class="sec-head">
+      <h2 class="sec-title">실시간 위안화 환산기</h2>
+      <span class="sec-badge">1위안 = 199.77원</span>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;color:var(--muted);font-weight:700;">2026-12-15 하나은행 매매기준율 적용</div>
+      <div class="calc-box">
+        <div class="calc-field">
+          <div class="calc-label">🇨🇳 위안 (CNY)</div>
+          <input class="calc-input" id="fxCny" type="number" inputmode="decimal" value="100" oninput="calcFromCny()">
+        </div>
+        <div style="font-weight:900;color:var(--muted);">⇄</div>
+        <div class="calc-field">
+          <div class="calc-label">🇰🇷 원 (KRW)</div>
+          <input class="calc-input" id="fxKrw" type="number" inputmode="numeric" value="19977" oninput="calcFromKrw()">
+        </div>
+      </div>
+      <div class="preset-row">
+        <button class="btn-ghost" onclick="setCny(10)">10¥</button>
+        <button class="btn-ghost" onclick="setCny(50)">50¥</button>
+        <button class="btn-ghost" onclick="setCny(100)">100¥</button>
+        <button class="btn-ghost" onclick="setCny(500)">500¥</button>
+        <button class="btn-ghost" onclick="setCny(936.7)">936.7¥ (40mg 1박스)</button>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">중국 결제 팁 (알리페이 · 위챗페이)</h2>
+    </div>
+    <div class="card" style="font-size:13.5px;line-height:1.6;">
+      <div><strong>1. 200위안 이하 분할 결제</strong>: 1회 200위안(약 4만 원) 이하 결제는 3% 해외카드 수수료가 면제됩니다. 약국 등에서 금액이 크면 <strong>분할 결제</strong>가 유리해요.</div>
+      <hr style="border:none;border-top:1px solid var(--line);margin:10px 0;">
+      <div><strong>2. 여권 실명인증 & 카드 2장</strong>: 알리페이·위챗페이 모두 여권 인증을 출발 전에 마쳐야 고액 결제가 안 막힙니다. 트래블로그(유니온페이) + 예비 비자/마스터카드 2장 챙기세요.</div>
+      <hr style="border:none;border-top:1px solid var(--line);margin:10px 0;">
+      <div><strong>3. 비상 현금</strong>: 100위안권 몇 장(500~1,000위안)만 있으면 통신 장애 시에도 안전합니다.</div>
+    </div>
+  </section>
+
+  <!-- VAULT TAB -->
+  <section id="tab-vault" class="tab-panel">
+    <div class="sec-head">
+      <h2 class="sec-title">입국 QR · 예약증 보관함</h2>
+      <span class="sec-badge">오프라인에서도 바로 열림</span>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">입국 신고 QR, 호텔 예약증, E-티켓 캡처를 올려 두면 중국에서 인터넷이 느려도 바로 크게 띄워 보여줄 수 있어요.</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input class="input" id="qrTitle" placeholder="제목 (예: 입국신고 QR, 항공권)">
+        <label class="btn-red" style="cursor:pointer;white-space:nowrap;">
+          📷 사진 추가
+          <input type="file" accept="image/*" style="display:none;" onchange="addQrImage(event)">
+        </label>
+      </div>
+      <div class="qr-grid" id="qrGrid"></div>
+    </div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">중요 메모 · 여권/연락처 메모</h2>
+    </div>
+    <div class="card">
+      <textarea class="input" id="vaultMemo" rows="4" style="width:100%;resize:vertical;" placeholder="여권번호, 항공편명, 약국 담당자 메모 등을 적어 두세요 (자동 저장)" oninput="saveMemo()"></textarea>
+    </div>
+  </section>
+</div>
+
+<!-- BOTTOM TAB BAR -->
+<nav class="tab-bar">
+  <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">
+    <span class="t-ico">🏠</span><span>홈</span>
+  </button>
+  <button class="tab-btn" data-tab="places" onclick="switchTab('places')">
+    <span class="t-ico">📍</span><span>장소</span>
+  </button>
+  <button class="tab-btn" data-tab="phrases" onclick="switchTab('phrases')">
+    <span class="t-ico">💬</span><span>회화</span>
+  </button>
+  <button class="tab-btn" data-tab="pay" onclick="switchTab('pay')">
+    <span class="t-ico">💳</span><span>결제·환율</span>
+  </button>
+  <button class="tab-btn" data-tab="vault" onclick="switchTab('vault')">
+    <span class="t-ico">🪪</span><span>보관함</span>
+  </button>
+</nav>
+
+<!-- APP FALLBACK MODAL -->
+<div class="modal-bg" id="appModal" onclick="if(event.target===this)closeAppModal()">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong id="appModalTitle" style="font-size:17px;">앱이 안 열렸어요</strong>
+      <button onclick="closeAppModal()" style="width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,0.14);color:#fff;font-size:16px;cursor:pointer;">✕</button>
+    </div>
+    <p id="appModalDesc" style="font-size:13.5px;color:#CBD5E1;margin:0 0 16px;line-height:1.5;">
+      앱이 설치되어 있어야 열려요. 아직 없으면 먼저 받아주세요. 설치되어 있는데도 안 열리면 앱을 직접 열어주세요.
+    </p>
+    <a id="appStoreLink" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;background:#E53935;color:#fff;text-decoration:none;font-weight:800;padding:13px;border-radius:14px;font-size:14.5px;">
+      앱스토어에서 받기
+    </a>
+  </div>
+</div>
+
+<!-- BIG DISPLAY MODAL -->
+<div class="modal-bg" id="bigModal" onclick="if(event.target===this)closeBigModal()">
+  <div class="big-card">
+    <div id="bigSub" style="font-size:13px;font-weight:800;color:#6C7484;"></div>
+    <div id="bigCn" class="big-cn"></div>
+    <div id="bigExtra" style="font-size:14px;color:#475569;margin-bottom:16px;"></div>
+    <img id="bigImg" style="display:none;max-width:100%;max-height:62vh;border-radius:12px;margin:0 auto 14px;">
+    <div style="display:flex;gap:8px;justify-content:center;">
+      <button class="btn-ghost" id="bigCopyBtn" onclick="copyBigText()">복사하기</button>
+      <button class="btn-dark" onclick="closeBigModal()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const RATE = 199.77;
+
+const DEFAULT_CHECKS = [
+  "여권 (유효기간 6개월 이상)",
+  "입국 신고 QR 준비해서 보관함에 저장",
+  "알리페이에 해외 카드 등록 + 본인인증",
+  "위챗페이 카드 등록 (예비 결제수단)",
+  "고덕지도(高德地图) 앱 설치",
+  "디디추싱(滴滴出行) 앱 설치",
+  "중국 유심 / eSIM / 로밍 준비",
+  "보조배터리 (CCC 인증, 기내 반입)",
+  "호텔·약국 중국어 주소 장소에 저장",
+  "현금 조금 (100위안권 몇 장)",
+  "해외 결제 가능한 카드 2장",
+  "보냉백 · 아이스팩 · 상비약"
+];
+
+let DEFAULT_PLACES = [];
+
+const PHRASES = [];
+
+const CHINA_APPS = {
+  didi: {
+    name: "디디택시",
+    scheme: "diditaxi://",
+    store: "https://apps.apple.com/kr/app/didi-ride-hailing-in-china/id554499054"
+  },
+  alipay: {
+    name: "알리페이",
+    scheme: "alipay://",
+    store: "https://apps.apple.com/kr/app/alipay-simplify-your-life/id333206289"
+  },
+  wechat: {
+    name: "위챗페이",
+    scheme: "weixin://",
+    store: "https://apps.apple.com/kr/app/wechat/id414478124"
+  },
+  amap: {
+    name: "고덕지도",
+    scheme: "iosamap://",
+    store: "https://apps.apple.com/kr/app/高德地图-驾车导航打车顺风车/id461703208"
+  }
+};
+
+let currentPhraseCat = "전체";
+let bigTextToCopy = "";
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__tTimer);
+  window.__tTimer = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+function copyText(txt) {
+  const ta = document.createElement("textarea");
+  ta.value = txt;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, 99999);
+  try {
+    document.execCommand("copy");
+    showToast("복사했어요! (안 되면 글자를 길게 눌러 복사)");
+  } catch {
+    showToast("글자를 길게 눌러 복사해 주세요");
+  }
+  ta.remove();
+}
+
+function switchTab(name) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("tab-" + name).classList.add("active");
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  sessionStorage.setItem("china_app_tab", name);
+  window.scrollTo(0, 0);
+}
+
+function trackAppOpen(key) {
+  const app = CHINA_APPS[key];
+  if (!app) return;
+  const start = Date.now();
+  setTimeout(() => {
+    if (document.visibilityState === "visible" && Date.now() - start < 1800) {
+      document.getElementById("appModalTitle").textContent = app.name + " 앱이 안 열렸어요";
+      document.getElementById("appStoreLink").textContent = "앱스토어에서 " + app.name + " 받기";
+      document.getElementById("appStoreLink").href = app.store;
+      document.getElementById("appModal").classList.add("open");
+    }
+  }, 1100);
+}
+function closeAppModal() {
+  document.getElementById("appModal").classList.remove("open");
+}
+
+function showBigText(sub, cn, extra) {
+  document.getElementById("bigSub").textContent = sub || "";
+  document.getElementById("bigCn").textContent = cn || "";
+  document.getElementById("bigExtra").textContent = extra || "";
+  document.getElementById("bigImg").style.display = "none";
+  document.getElementById("bigCopyBtn").style.display = cn ? "inline-flex" : "none";
+  bigTextToCopy = cn || "";
+  document.getElementById("bigModal").classList.add("open");
+}
+function showBigImg(title, src) {
+  document.getElementById("bigSub").textContent = title || "";
+  document.getElementById("bigCn").textContent = "";
+  document.getElementById("bigExtra").textContent = "";
+  const img = document.getElementById("bigImg");
+  img.src = src;
+  img.style.display = "block";
+  document.getElementById("bigCopyBtn").style.display = "none";
+  document.getElementById("bigModal").classList.add("open");
+}
+function closeBigModal() {
+  document.getElementById("bigModal").classList.remove("open");
+}
+function copyBigText() {
+  if (bigTextToCopy) copyText(bigTextToCopy);
+}
+
+/* Checklist */
+function getCustomChecks() {
+  try { return JSON.parse(localStorage.getItem("chk_custom_items") || "[]"); }
+  catch { return []; }
+}
+function getHiddenDefaults() {
+  try { return JSON.parse(localStorage.getItem("chk_hidden_defaults") || "[]"); }
+  catch { return []; }
+}
+function renderChecks() {
+  const listEl = document.getElementById("chkList");
+  const hidden = getHiddenDefaults();
+  const custom = getCustomChecks();
+  const items = [];
+  DEFAULT_CHECKS.forEach((txt, idx) => {
+    if (!hidden.includes(idx)) items.push({ key: "chk_def_" + idx, txt, isDef: true, idx });
+  });
+  custom.forEach((txt, idx) => {
+    items.push({ key: "chk_cus_" + idx, txt, isDef: false, idx });
+  });
+
+  let done = 0;
+  listEl.innerHTML = "";
+  items.forEach(item => {
+    const on = localStorage.getItem(item.key) === "1";
+    if (on) done++;
+    const row = document.createElement("div");
+    row.className = "chk-row";
+    row.innerHTML = `
+      <div class="chk-box ${on ? "on" : ""}">${on ? "✓" : ""}</div>
+      <div class="chk-txt ${on ? "on" : ""}"></div>
+      <button class="chk-del" aria-label="삭제">🗑️</button>
+    `;
+    row.querySelector(".chk-txt").textContent = item.txt;
+    const toggle = () => {
+      localStorage.setItem(item.key, on ? "0" : "1");
+      renderChecks();
+    };
+    row.querySelector(".chk-box").onclick = toggle;
+    row.querySelector(".chk-txt").onclick = toggle;
+    row.querySelector(".chk-del").onclick = () => {
+      if (item.isDef) {
+        const h = getHiddenDefaults();
+        h.push(item.idx);
+        localStorage.setItem("chk_hidden_defaults", JSON.stringify(h));
+      } else {
+        const c = getCustomChecks();
+        c.splice(item.idx, 1);
+        localStorage.setItem("chk_custom_items", JSON.stringify(c));
+        localStorage.removeItem(item.key);
+      }
+      renderChecks();
+    };
+    listEl.appendChild(row);
+  });
+  const total = items.length;
+  document.getElementById("chkCount").textContent = `${done}/${total} 완료`;
+  document.getElementById("chkFill").style.width = total ? `${Math.round((done / total) * 100)}%` : "0%";
+}
+function addCheckItem() {
+  const inp = document.getElementById("chkInput");
+  const v = inp.value.trim();
+  if (!v) return;
+  const c = getCustomChecks();
+  c.push(v);
+  localStorage.setItem("chk_custom_items", JSON.stringify(c));
+  inp.value = "";
+  renderChecks();
+}
+
+/* Places */
+function getCustomPlaces() {
+  try { return JSON.parse(localStorage.getItem("china_custom_places") || "[]"); }
+  catch { return []; }
+}
+function renderPlaces() {
+  const box = document.getElementById("placesList");
+  const all = [...DEFAULT_PLACES, ...getCustomPlaces()];
+  box.innerHTML = "";
+  all.forEach((p, idx) => {
+    const c = document.createElement("div");
+    c.className = "card";
+    const amapUrl = "https://uri.amap.com/search?keyword=" + encodeURIComponent(p.cn + " " + p.addr);
+    c.innerHTML = `
+      <span class="place-tag"></span>
+      <h3 class="place-ko"></h3>
+      <div class="place-cn"></div>
+      <div class="place-addr"></div>
+      ${p.note ? `<div class="place-note"></div>` : ""}
+      <div class="btn-row">
+        <button class="btn-red">크게 보여주기</button>
+        <button class="btn-ghost">주소 복사</button>
+        <a class="btn-ghost" href="${amapUrl}" target="_blank" rel="noopener">고덕지도</a>
+      </div>
+    `;
+    c.querySelector(".place-tag").textContent = p.tag || "장소";
+    c.querySelector(".place-ko").textContent = p.ko;
+    c.querySelector(".place-cn").textContent = p.cn;
+    c.querySelector(".place-addr").textContent = p.addr;
+    if (p.note) c.querySelector(".place-note").textContent = p.note;
+    const btns = c.querySelectorAll("button");
+    btns[0].onclick = () => showBigText(p.ko, p.cn + "\n" + p.addr, "기사님께 보여주세요");
+    btns[1].onclick = () => copyText(p.cn + " " + p.addr);
+    if (idx >= DEFAULT_PLACES.length) {
+      const del = document.createElement("button");
+      del.className = "btn-ghost";
+      del.textContent = "삭제";
+      del.onclick = () => {
+        const cp = getCustomPlaces();
+        cp.splice(idx - DEFAULT_PLACES.length, 1);
+        localStorage.setItem("china_custom_places", JSON.stringify(cp));
+        renderPlaces();
+      };
+      c.querySelector(".btn-row").appendChild(del);
+    }
+    box.appendChild(c);
+  });
+}
+function addPlace() {
+  const ko = document.getElementById("pKo").value.trim();
+  const cn = document.getElementById("pCn").value.trim();
+  const addr = document.getElementById("pAddr").value.trim();
+  const note = document.getElementById("pNote").value.trim();
+  if (!ko || (!cn && !addr)) { showToast("장소명과 중국어 주소를 넣어주세요"); return; }
+  const cp = getCustomPlaces();
+  cp.push({ tag: "내 장소", ko, cn: cn || ko, addr: addr || cn, note });
+  localStorage.setItem("china_custom_places", JSON.stringify(cp));
+  document.getElementById("pKo").value = "";
+  document.getElementById("pCn").value = "";
+  document.getElementById("pAddr").value = "";
+  document.getElementById("pNote").value = "";
+  renderPlaces();
+  showToast("장소를 저장했어요!");
+}
+
+/* Phrases */
+function renderPhrases() {
+  const cats = ["전체", ...new Set(PHRASES.map(p => p.cat))];
+  const catEl = document.getElementById("phraseCats");
+  catEl.innerHTML = "";
+  cats.forEach(cat => {
+    const b = document.createElement("button");
+    b.className = "chip" + (cat === currentPhraseCat ? " active" : "");
+    b.textContent = cat;
+    b.onclick = () => { currentPhraseCat = cat; renderPhrases(); };
+    catEl.appendChild(b);
+  });
+  const listEl = document.getElementById("phraseList");
+  listEl.innerHTML = "";
+  PHRASES.filter(p => currentPhraseCat === "전체" || p.cat === currentPhraseCat).forEach(p => {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = `
+      <div class="phrase-ko"></div>
+      <div class="phrase-cn"></div>
+      <div class="phrase-py"></div>
+      <div class="btn-row">
+        <button class="btn-red">화면 크게 띄우기</button>
+        <button class="btn-ghost">중국어 복사</button>
+      </div>
+    `;
+    c.querySelector(".phrase-ko").textContent = p.ko;
+    c.querySelector(".phrase-cn").textContent = p.cn;
+    c.querySelector(".phrase-py").textContent = p.py;
+    const btns = c.querySelectorAll("button");
+    btns[0].onclick = () => showBigText(p.ko, p.cn, p.py);
+    btns[1].onclick = () => copyText(p.cn);
+    listEl.appendChild(c);
+  });
+}
+
+/* FX */
+function calcFromCny() {
+  const v = parseFloat(document.getElementById("fxCny").value);
+  document.getElementById("fxKrw").value = isNaN(v) ? "" : Math.round(v * RATE);
+}
+function calcFromKrw() {
+  const v = parseFloat(document.getElementById("fxKrw").value);
+  document.getElementById("fxCny").value = isNaN(v) ? "" : (v / RATE).toFixed(1);
+}
+function setCny(val) {
+  document.getElementById("fxCny").value = val;
+  calcFromCny();
+}
+
+/* Vault QR & Memo */
+function getQrs() {
+  try { return JSON.parse(localStorage.getItem("china_qr_vault") || "[]"); }
+  catch { return []; }
+}
+function renderQrs() {
+  const grid = document.getElementById("qrGrid");
+  const list = getQrs();
+  grid.innerHTML = "";
+  list.forEach((item, idx) => {
+    const d = document.createElement("div");
+    d.className = "qr-item";
+    d.innerHTML = `<img src="${item.src}"><div class="qr-cap"><span></span><button class="chk-del">✕</button></div>`;
+    d.querySelector("span").textContent = item.title;
+    d.querySelector("img").onclick = () => showBigImg(item.title, item.src);
+    d.querySelector("button").onclick = () => {
+      const q = getQrs();
+      q.splice(idx, 1);
+      localStorage.setItem("china_qr_vault", JSON.stringify(q));
+      renderQrs();
+    };
+    grid.appendChild(d);
+  });
+}
+function addQrImage(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const title = document.getElementById("qrTitle").value.trim() || file.name.replace(/\.[^.]+$/, "");
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 1000;
+      let w = img.width, h = img.height;
+      if (w > max || h > max) {
+        if (w > h) { h = Math.round(h * max / w); w = max; }
+        else { w = Math.round(w * max / h); h = max; }
+      }
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      cv.getContext("2d").drawImage(img, 0, 0, w, h);
+      const dataUrl = cv.toDataURL("image/jpeg", 0.78);
+      try {
+        const q = getQrs();
+        q.push({ title, src: dataUrl });
+        localStorage.setItem("china_qr_vault", JSON.stringify(q));
+        document.getElementById("qrTitle").value = "";
+        renderQrs();
+        showToast("보관함에 저장했어요!");
+      } catch {
+        showToast("저장 공간이 부족해요. 기존 사진을 지워주세요.");
+      }
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+  ev.target.value = "";
+}
+function saveMemo() {
+  localStorage.setItem("china_vault_memo", document.getElementById("vaultMemo").value);
+}
+
+
+const ENC_DATA = {"s": "fMFMBbeC/jnpDBJVDM0goQ==", "iv": "OEqDk2oC93ROe4i0", "ct": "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"};
+let pinBuf = "";
+function b64ToBuf(b) {
+  const s = atob(b), u = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+  return u;
+}
+async function tryUnlock(pin) {
+  try {
+    const keyMat = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
+    const aesKey = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: b64ToBuf(ENC_DATA.s), iterations: 100000, hash: "SHA-256" },
+      keyMat,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["decrypt"]
+    );
+    const dec = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: b64ToBuf(ENC_DATA.iv) },
+      aesKey,
+      b64ToBuf(ENC_DATA.ct)
+    );
+    const data = JSON.parse(new TextDecoder().decode(dec));
+    DEFAULT_PLACES = data.places;
+    PHRASES.length = 0;
+    data.phrases.forEach(p => PHRASES.push(p));
+    localStorage.setItem("china_travel_pin_v1", pin);
+    document.getElementById("lockScreen").classList.add("hidden");
+    renderPlaces();
+    renderPhrases();
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function updateDots() {
+  document.querySelectorAll("#pinDots .pin-dot").forEach((d, i) => d.classList.toggle("fill", i < pinBuf.length));
+}
+async function pressPin(n) {
+  if (pinBuf.length >= 4) return;
+  pinBuf += n;
+  updateDots();
+  document.getElementById("pinErr").textContent = "";
+  if (pinBuf.length === 4) {
+    const ok = await tryUnlock(pinBuf);
+    if (!ok) {
+      document.getElementById("pinErr").textContent = "비밀번호가 맞지 않습니다";
+      pinBuf = "";
+      updateDots();
+    }
+  }
+}
+function clearPin() { pinBuf = ""; updateDots(); document.getElementById("pinErr").textContent = ""; }
+function backPin() { pinBuf = pinBuf.slice(0, -1); updateDots(); }
+function trackAppOpen(key) {
+  const app = CHINA_APPS[key];
+  if (!app) return;
+  const start = Date.now();
+  setTimeout(() => {
+    if (document.visibilityState === "visible" && Date.now() - start < 1800) {
+      document.getElementById("appModalTitle").textContent = app.name + " 앱이 안 열렸어요";
+      document.getElementById("appStoreLink").textContent = "앱스토어에서 " + app.name + " 받기";
+      document.getElementById("appStoreLink").href = app.store;
+      document.getElementById("appModal").classList.add("open");
+    }
+  }, 1100);
+}
+(async () => {
+  const saved = localStorage.getItem("china_travel_pin_v1");
+  if (saved) {
+    const ok = await tryUnlock(saved);
+    if (!ok) localStorage.removeItem("china_travel_pin_v1");
+  }
+})();
+
+/* Init */
+renderChecks();
+renderPlaces();
+renderPhrases();
+renderQrs();
+document.getElementById("vaultMemo").value = localStorage.getItem("china_vault_memo") || "";
+const lastTab = sessionStorage.getItem("china_app_tab");
+if (lastTab && document.getElementById("tab-" + lastTab)) switchTab(lastTab);
+</script>
+</body>
+</html>
