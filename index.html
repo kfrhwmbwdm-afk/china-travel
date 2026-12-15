@@ -706,7 +706,8 @@
     <div id="bigCn" class="big-cn"></div>
     <div id="bigExtra" style="font-size:14px;color:#475569;margin-bottom:16px;"></div>
     <img id="bigImg" style="display:none;max-width:100%;max-height:62vh;border-radius:12px;margin:0 auto 14px;">
-    <div style="display:flex;gap:8px;justify-content:center;">
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-red" id="bigSpeakBtn" onclick="if(bigTextToCopy)speakCn(bigTextToCopy)">🔊 말하기</button>
       <button class="btn-ghost" id="bigCopyBtn" onclick="copyBigText()">복사하기</button>
       <button class="btn-dark" onclick="closeBigModal()">닫기</button>
     </div>
@@ -820,6 +821,7 @@ function showBigText(sub, cn, extra) {
   document.getElementById("bigExtra").textContent = extra || "";
   document.getElementById("bigImg").style.display = "none";
   document.getElementById("bigCopyBtn").style.display = cn ? "inline-flex" : "none";
+  document.getElementById("bigSpeakBtn").style.display = cn ? "inline-flex" : "none";
   bigTextToCopy = cn || "";
   document.getElementById("bigModal").classList.add("open");
 }
@@ -831,11 +833,32 @@ function showBigImg(title, src) {
   img.src = src;
   img.style.display = "block";
   document.getElementById("bigCopyBtn").style.display = "none";
+  document.getElementById("bigSpeakBtn").style.display = "none";
   document.getElementById("bigModal").classList.add("open");
 }
 function closeBigModal() {
   document.getElementById("bigModal").classList.remove("open");
 }
+
+function speakCn(txt) {
+  if (!("speechSynthesis" in window)) {
+    showToast("이 브라우저에서는 음성 읽기를 지원하지 않아요");
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = "zh-CN";
+    u.rate = 0.92;
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const zh = voices.find(v => (v.lang || "").toLowerCase().startsWith("zh-cn")) || voices.find(v => (v.lang || "").toLowerCase().startsWith("zh"));
+    if (zh) u.voice = zh;
+    window.speechSynthesis.speak(u);
+  } catch (e) {
+    showToast("소리를 재생할 수 없어요");
+  }
+}
+
 function copyBigText() {
   if (bigTextToCopy) copyText(bigTextToCopy);
 }
@@ -998,6 +1021,7 @@ function renderPhrases() {
       <div class="phrase-py"></div>
       <div class="btn-row">
         <button class="btn-red">화면 크게 띄우기</button>
+        <button class="btn-ghost">🔊 듣기</button>
         <button class="btn-ghost">중국어 복사</button>
       </div>
     `;
@@ -1006,7 +1030,8 @@ function renderPhrases() {
     c.querySelector(".phrase-py").textContent = p.py;
     const btns = c.querySelectorAll("button");
     btns[0].onclick = () => showBigText(p.ko, p.cn, p.py);
-    btns[1].onclick = () => copyText(p.cn);
+    btns[1].onclick = () => speakCn(p.cn);
+    btns[2].onclick = () => copyText(p.cn);
     listEl.appendChild(c);
   });
 }
