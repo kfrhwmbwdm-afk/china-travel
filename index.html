@@ -624,8 +624,11 @@
         <input class="input" id="chkInput" placeholder="준비물 직접 추가 (예: 보냉백, 아이스팩)">
         <button class="btn-dark" onclick="addCheckItem()">추가</button>
       </div>
+      <div style="font-size:11px;color:#94a3b8;line-height:1.45;margin-top:10px;padding-top:8px;border-top:1px dashed #e2e8f0;">
+        * 일부 준비물 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      </div>
     </div>
-    <div style="text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding:8px 0 4px;">개발자 : DUJUNG &amp; 85번 비서 · v11</div>
+    <div style="text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding:8px 0 4px;">개발자 : DUJUNG &amp; 85번 비서 · v17</div>
   </section>
 
   <!-- PLACES TAB -->
@@ -775,7 +778,7 @@
 <script>
 const RATE = 199.77;
 
-const APP_VERSION = "20261216-v16";
+const APP_VERSION = "20261216-v17";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
@@ -809,6 +812,10 @@ const DEFAULT_CHECKS = [
   "해외 결제 가능한 카드 2장",
   "보냉백 · 아이스팩 · 상비약"
 ];
+
+const DEFAULT_CHECK_LINKS = {
+  7: { label: "추천 구매", url: "https://link.coupang.com/a/jwz4yEfSHA" }
+};
 
 let DEFAULT_PLACES = [];
 
@@ -1012,9 +1019,11 @@ function renderChecks() {
     if (on) done++;
     const row = document.createElement("div");
     row.className = "chk-row";
+    const buyInfo = item.isDef ? DEFAULT_CHECK_LINKS[item.idx] : null;
     row.innerHTML = `
       <div class="chk-box ${on ? "on" : ""}">${on ? "✓" : ""}</div>
       <div class="chk-txt ${on ? "on" : ""}"></div>
+      ${buyInfo ? `<a href="${buyInfo.url}" target="_blank" rel="noopener" style="flex-shrink:0;background:#fff1f2;color:#e11d48;border:1px solid #fecdd3;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap;">${buyInfo.label}</a>` : ""}
       <button class="chk-del" aria-label="삭제">🗑️</button>
     `;
     row.querySelector(".chk-txt").textContent = item.txt;
