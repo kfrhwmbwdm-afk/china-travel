@@ -706,7 +706,7 @@
 <script>
 const RATE = 199.77;
 
-const APP_VERSION = "20261215-v9";
+const APP_VERSION = "20261216-v10";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
@@ -922,8 +922,6 @@ function restoreChecks() {
   }
   renderChecks();
   showToast("🔄 지운 준비물을 다시 불러왔어요");
-}
-  catch { return []; }
 }
 function renderChecks() {
   const listEl = document.getElementById("chkList");
