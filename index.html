@@ -622,7 +622,10 @@
   <section id="tab-places" class="tab-panel">
     <div class="sec-head">
       <h2 class="sec-title">저장된 중국 장소 · 주소</h2>
-      <span class="sec-badge">기사님께 바로 보여주기</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button id="placeRestoreBtn" onclick="restorePlaces()" title="삭제한 장소 복원" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer;color:#334155;">🔄</button>
+        <span class="sec-badge">기사님께 바로 보여주기</span>
+      </div>
     </div>
     <div id="placesList"></div>
 
@@ -754,7 +757,7 @@
 <script>
 const RATE = 199.77;
 
-const APP_VERSION = "20261216-v13";
+const APP_VERSION = "20261216-v14";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
@@ -1050,11 +1053,41 @@ function getCustomPlaces() {
   try { return JSON.parse(localStorage.getItem("china_custom_places") || "[]"); }
   catch { return []; }
 }
+function getHiddenPlaces() {
+  try { return JSON.parse(localStorage.getItem("china_hidden_places") || "[]"); }
+  catch { return []; }
+}
+function getDeletedCustomPlaces() {
+  try { return JSON.parse(localStorage.getItem("china_deleted_custom_places") || "[]"); }
+  catch { return []; }
+}
+function restorePlaces() {
+  const hidden = getHiddenPlaces();
+  const delCustom = getDeletedCustomPlaces();
+  if (!hidden.length && !delCustom.length) {
+    showToast("복원할 삭제 장소가 없어요");
+    return;
+  }
+  localStorage.removeItem("china_hidden_places");
+  if (delCustom.length) {
+    const cp = [...getCustomPlaces(), ...delCustom];
+    localStorage.setItem("china_custom_places", JSON.stringify(cp));
+    localStorage.removeItem("china_deleted_custom_places");
+  }
+  renderPlaces();
+  showToast("삭제한 장소를 모두 복원했어요");
+}
 function renderPlaces() {
   const box = document.getElementById("placesList");
-  const all = [...DEFAULT_PLACES, ...getCustomPlaces()];
+  const hidden = getHiddenPlaces();
+  const visibleDefaults = DEFAULT_PLACES.filter(p => !hidden.includes(p.ko));
+  const customPlaces = getCustomPlaces();
+  const all = [
+    ...visibleDefaults.map(p => ({ ...p, isDefault: true })),
+    ...customPlaces.map((p, ci) => ({ ...p, isDefault: false, customIdx: ci }))
+  ];
   box.innerHTML = "";
-  all.forEach((p, idx) => {
+  all.forEach((p) => {
     const c = document.createElement("div");
     c.className = "card";
     const amapUrl = "https://uri.amap.com/search?keyword=" + encodeURIComponent(p.cn + " " + p.addr);
@@ -1078,20 +1111,40 @@ function renderPlaces() {
     const btns = c.querySelectorAll("button");
     btns[0].onclick = () => showBigText(p.ko, p.cn + "\n" + p.addr, "기사님께 보여주세요");
     btns[1].onclick = () => copyText(p.cn + " " + p.addr);
-    if (idx >= DEFAULT_PLACES.length) {
-      const del = document.createElement("button");
-      del.className = "btn-ghost";
-      del.textContent = "삭제";
-      del.onclick = () => {
+    const del = document.createElement("button");
+    del.className = "btn-ghost";
+    del.style.color = "#dc2626";
+    del.textContent = "삭제";
+    del.onclick = () => {
+      if (p.isDefault) {
+        const h = getHiddenPlaces();
+        if (!h.includes(p.ko)) {
+          h.push(p.ko);
+          localStorage.setItem("china_hidden_places", JSON.stringify(h));
+        }
+      } else {
         const cp = getCustomPlaces();
-        cp.splice(idx - DEFAULT_PLACES.length, 1);
+        const removed = cp.splice(p.customIdx, 1)[0];
         localStorage.setItem("china_custom_places", JSON.stringify(cp));
-        renderPlaces();
-      };
-      c.querySelector(".btn-row").appendChild(del);
-    }
+        if (removed) {
+          const dc = getDeletedCustomPlaces();
+          dc.push(removed);
+          localStorage.setItem("china_deleted_custom_places", JSON.stringify(dc));
+        }
+      }
+      renderPlaces();
+      showToast("장소를 삭제했어요 (위 🔄 버튼으로 복원 가능)");
+    };
+    c.querySelector(".btn-row").appendChild(del);
     box.appendChild(c);
   });
+  const restBtn = document.getElementById("placeRestoreBtn");
+  if (restBtn) {
+    const delCnt = hidden.length + getDeletedCustomPlaces().length;
+    restBtn.textContent = delCnt > 0 ? `🔄 복원 (${delCnt})` : "🔄";
+    restBtn.style.borderColor = delCnt > 0 ? "#dc2626" : "#cbd5e1";
+    restBtn.style.color = delCnt > 0 ? "#dc2626" : "#334155";
+  }
 }
 function addPlace() {
   const ko = document.getElementById("pKo").value.trim();
