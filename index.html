@@ -630,7 +630,15 @@
     <div id="placesList"></div>
 
     <div class="card">
-      <div class="place-ko" style="margin-bottom:10px;">+ 새 장소 추가</div>
+      <div class="place-ko" style="margin-bottom:10px;">+ 새 장소 추가 · 검색</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--line);">
+        <input class="input" id="placeSearchInput" placeholder="장소 검색 (예: 와이탄, 서호, 푸동공항, 예원...)" oninput="searchPlaceCatalog()">
+        <div id="placeSearchResults" style="display:flex;flex-direction:column;gap:6px;"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn-ghost" type="button" onclick="searchPlaceAmap()">🗺️ 고덕지도 검색</button>
+          <button class="btn-ghost" type="button" onclick="searchPlaceDeepSeek()">🤖 딥시크로 주소 찾기</button>
+        </div>
+      </div>
       <div style="display:flex;flex-direction:column;gap:8px;">
         <input class="input" id="pKo" placeholder="장소 이름 (예: 상하이 와이탄 호텔)">
         <input class="input" id="pCn" placeholder="중국어 이름 (예: 24K国际连锁酒店)">
@@ -757,7 +765,7 @@
 <script>
 const RATE = 199.77;
 
-const APP_VERSION = "20261216-v14";
+const APP_VERSION = "20261216-v15";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
@@ -1145,6 +1153,58 @@ function renderPlaces() {
     restBtn.style.borderColor = delCnt > 0 ? "#dc2626" : "#cbd5e1";
     restBtn.style.color = delCnt > 0 ? "#dc2626" : "#334155";
   }
+}
+const CHINA_PLACE_CATALOG = [
+  { tag:"상하이 명소", ko:"상하이 와이탄", cn:"外滩", addr:"上海市黄浦区中山东一路", note:"야경 명소 · 택시 하차 추천" },
+  { tag:"상하이 명소", ko:"난징동루 보행거리", cn:"南京东路步行街", addr:"上海市黄浦区南京东路", note:"쇼핑 · 인민광장~와이탄 연결" },
+  { tag:"상하이 명소", ko:"상하이 예원", cn:"豫园", addr:"上海市黄浦区福佑路168号", note:"전통 정원 · 샤오롱바오" },
+  { tag:"상하이 명소", ko:"신천지", cn:"新天地", addr:"上海市黄浦区太仓路181弄", note:"카페·식당 거리 · 대한민국 임시정부 유적 인근" },
+  { tag:"상하이 공항", ko:"상하이 푸동 국제공항", cn:"上海浦东国际机场", addr:"上海市浦东新区启航路900号", note:"T1 / T2 터미널 확인" },
+  { tag:"상하이 공항", ko:"상하이 홍차오 국제공항", cn:"上海虹桥国际机场", addr:"上海市长宁区空港一路", note:"T1 / T2 터미널 확인" },
+  { tag:"상하이 기차역", ko:"상하이 홍차오역 (고속철)", cn:"上海虹桥站", addr:"上海市闵行区申贵路1500号", note:"항저우행 고속철 출발/도착" },
+  { tag:"항저우 명소", ko:"항저우 서호 (단교잔설)", cn:"杭州西湖风景名胜区", addr:"浙江省杭州市西湖区龙井路1号", note:"유람선·산책" },
+  { tag:"항저우 명소", ko:"항저우 허팡제 (청하방)", cn:"河坊街", addr:"浙江省杭州市上城区河坊街", note:"전통 거리·간식" },
+  { tag:"항저우 기차역", ko:"항저우 동역", cn:"杭州东站", addr:"浙江省杭州市上城区全福桥路2号", note:"오렌지 크리스탈 호텔 바로 인근" },
+  { tag:"칭다오 공항", ko:"칭다오 자오둥 국제공항", cn:"青岛胶东国际机场", addr:"山东省青岛市胶州市胶东街道航安南路", note:"시내까지 약 40~50분" },
+  { tag:"칭다오 명소", ko:"칭다오 5.4 광장", cn:"五四广场", addr:"山东省青岛市市南区东海西路", note:"야경·완샹청 백화점 바로 앞" },
+  { tag:"칭다오 명소", ko:"칭다오 맥주박물관", cn:"青岛啤酒博物馆", addr:"山东省青岛市市北区登州路56号", note:"1공장 원조 생맥주" }
+];
+function searchPlaceCatalog() {
+  const q = (document.getElementById("placeSearchInput")?.value || "").trim().toLowerCase();
+  const resBox = document.getElementById("placeSearchResults");
+  if (!resBox) return;
+  resBox.innerHTML = "";
+  if (!q) return;
+  const hits = CHINA_PLACE_CATALOG.filter(p =>
+    p.ko.toLowerCase().includes(q) || p.cn.toLowerCase().includes(q) || p.addr.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q)
+  ).slice(0, 5);
+  hits.forEach(p => {
+    const row = document.createElement("div");
+    row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:8px 10px;";
+    row.innerHTML = `<div style="min-width:0;"><div style="font-size:13px;font-weight:800;color:#0F172A;"></div><div style="font-size:12px;color:#475569;"></div></div><button type="button" class="btn-red" style="padding:6px 10px;font-size:12px;flex-shrink:0;">바로 추가</button>`;
+    row.querySelector("div div:first-child").textContent = `${p.ko} (${p.cn})`;
+    row.querySelector("div div:last-child").textContent = p.addr;
+    row.querySelector("button").onclick = () => {
+      const cp = getCustomPlaces();
+      cp.push({ tag: p.tag, ko: p.ko, cn: p.cn, addr: p.addr, note: p.note });
+      localStorage.setItem("china_custom_places", JSON.stringify(cp));
+      document.getElementById("placeSearchInput").value = "";
+      resBox.innerHTML = "";
+      renderPlaces();
+      showToast(p.ko + " 추가했어요");
+    };
+    resBox.appendChild(row);
+  });
+}
+function searchPlaceAmap() {
+  const q = (document.getElementById("placeSearchInput")?.value || document.getElementById("pKo")?.value || "").trim();
+  const url = q ? "https://uri.amap.com/search?keyword=" + encodeURIComponent(q) : "https://uri.amap.com/";
+  window.open(url, "_blank", "noopener");
+}
+function searchPlaceDeepSeek() {
+  const q = (document.getElementById("placeSearchInput")?.value || document.getElementById("pKo")?.value || "").trim();
+  if (q) copyText(`중국 '${q}'의 정확한 중국어 이름, 중국어 주소, 택시 기사님께 보여줄 한 줄 설명을 알려줘.`);
+  window.open("https://chat.deepseek.com/", "_blank", "noopener");
 }
 function addPlace() {
   const ko = document.getElementById("pKo").value.trim();
