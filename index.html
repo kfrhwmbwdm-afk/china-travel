@@ -633,7 +633,7 @@
         * 일부 준비물 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
       </div>
     </div>
-    <div style="text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding:8px 0 4px;">개발자 : DUJUNG &amp; 85번 비서 · v21</div>
+    <div style="text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding:8px 0 4px;">개발자 : DUJUNG &amp; 85번 비서 · v22</div>
   </section>
 
   <!-- PLACES TAB -->
@@ -783,7 +783,7 @@
 <script>
 const RATE = 199.77;
 
-const APP_VERSION = "20261216-v21";
+const APP_VERSION = "20261216-v22";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
@@ -1134,7 +1134,8 @@ function renderPlaces() {
       <div class="btn-row">
         <button class="btn-red">크게 보여주기</button>
         <button class="btn-ghost">주소 복사</button>
-        <a class="btn-ghost" href="${amapUrl}" target="_blank" rel="noopener">고덕지도</a>
+        <a class="btn-ghost" href="${amapUrl}" target="_blank" rel="noopener">🗺️ 고덕지도</a>
+        <a class="btn-ghost didi-go" style="background:#fff7ed;color:#ea580c;border-color:#fed7aa;" href="diditaxi://">🚕 디디 호출</a>
       </div>
     `;
     c.querySelector(".place-tag").textContent = p.tag || "장소";
@@ -1145,6 +1146,10 @@ function renderPlaces() {
     const btns = c.querySelectorAll("button");
     btns[0].onclick = () => showBigText(p.ko, p.cn + "\n" + p.addr, "기사님께 보여주세요");
     btns[1].onclick = () => copyText(p.cn + " " + p.addr);
+    c.querySelector(".didi-go").onclick = () => {
+      try { navigator.clipboard && navigator.clipboard.writeText(p.cn + " " + p.addr); } catch {}
+      showToast("중국어 주소 복사됨! 디디에 붙여넣기 하세요");
+    };
     const del = document.createElement("button");
     del.className = "btn-ghost";
     del.style.color = "#dc2626";
