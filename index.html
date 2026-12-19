@@ -773,7 +773,7 @@
 <script>
 let RATE = 201.57;
 
-const APP_VERSION = "20261219-v36";
+const APP_VERSION = "20261219-v37";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
@@ -1615,7 +1615,7 @@ function handleCamTranslate(ev) {
   reader.onload = function(e) {
     const img = new Image();
     img.onload = function() {
-      const max = 1280;
+      const max = 880;
       let w = img.width, h = img.height;
       if (w > max || h > max) {
         if (w > h) { h = Math.round(h * max / w); w = max; }
@@ -1624,7 +1624,7 @@ function handleCamTranslate(ev) {
       const cv = document.createElement("canvas");
       cv.width = w; cv.height = h;
       cv.getContext("2d").drawImage(img, 0, 0, w, h);
-      const dataUrl = cv.toDataURL("image/jpeg", 0.82);
+      const dataUrl = cv.toDataURL("image/jpeg", 0.75);
       const b64 = dataUrl.split(",")[1];
       const modal = document.getElementById("camTransModal");
       document.getElementById("camKeyArea").style.display = "none";
@@ -1654,28 +1654,45 @@ async function runGeminiVision(b64) {
   const out = document.getElementById("camResultText");
   if (!key) { showCamModalKeySetup("API 키를 입력해 주세요."); return; }
   const promptText = "이 사진 속 중국어 글자(메뉴판, 간판, 안내문, 약품 등)를 한국어로 자연스럽고 알기 쉽게 번역해 주세요. 메뉴판이면 메뉴명과 가격을 보기 좋게 정리하고, 핵심 안내나 주의사항이 있으면 한 줄로 요약해 주세요. 마크다운 기호(** 등) 없이 깔끔하게 적어 주세요.";
-  async function tryModel(modelName) {
-    out.textContent = "🤖 AI가 사진 속 중국어를 읽고 번역 중이에요...\n(" + modelName + ")";
+  async function tryModel(modelName, fastMode) {
+    out.textContent = "🤖 빠르게 번역 중...\n(" + modelName + ")";
+    const bodyObj = {
+      contents: [{
+        parts: [
+          { text: promptText },
+          { inline_data: { mime_type: "image/jpeg", data: b64 } }
+        ]
+      }]
+    };
+    if (fastMode) {
+      bodyObj.generationConfig = { thinkingConfig: { thinkingBudget: 0 } };
+    }
     const res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelName) + ":generateContent?key=" + encodeURIComponent(key), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{
-          parts: [
-            { text: promptText },
-            { inline_data: { mime_type: "image/jpeg", data: b64 } }
-          ]
-        }]
-      })
-    }, 18000);
+      body: JSON.stringify(bodyObj)
+    }, 15000);
     const data = await res.json();
     return { ok: res.ok, status: res.status, data };
   }
   try {
+    const savedModel = localStorage.getItem("china_travel_gemini_model");
+    if (savedModel) {
+      try {
+        let r = await tryModel(savedModel, true);
+        if (!r.ok && r.status === 400) r = await tryModel(savedModel, false);
+        if (r.ok) {
+          const txt = r.data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n").trim() || "";
+          out.textContent = txt || "사진에서 글자를 찾지 못했어요. 더 가까이서 찍어 보세요.";
+          return;
+        }
+        localStorage.removeItem("china_travel_gemini_model");
+      } catch (_) {}
+    }
     out.textContent = "🤖 AI 연결 중...";
     let candidates = ["gemini-3.8-flash", "gemini-2.5-flash"];
     try {
-      const listRes = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(key), {}, 7000);
+      const listRes = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(key), {}, 6000);
       if (listRes.ok) {
         const listData = await listRes.json();
         const found = (listData.models || [])
@@ -1692,15 +1709,17 @@ async function runGeminiVision(b64) {
     let lastErr = "";
     for (const m of candidates.slice(0, 3)) {
       try {
-        const r = await tryModel(m);
+        let r = await tryModel(m, true);
+        if (!r.ok && r.status === 400) r = await tryModel(m, false);
         if (r.ok) {
+          localStorage.setItem("china_travel_gemini_model", m);
           const txt = r.data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n").trim() || "";
           out.textContent = txt || "사진에서 글자를 찾지 못했어요. 더 가까이서 찍어 보세요.";
           return;
         }
         lastErr = r.data?.error?.message || ("오류 " + r.status);
       } catch (e) {
-        lastErr = e.name === "AbortError" ? "응답 시간이 초과되었어요(18초)." : (e.message || "연결 오류");
+        lastErr = e.name === "AbortError" ? "응답 시간이 초과되었어요(15초)." : (e.message || "연결 오류");
       }
     }
     out.textContent = "번역 실패: " + (lastErr || "잠시 후 다시 시도해 주세요.");
