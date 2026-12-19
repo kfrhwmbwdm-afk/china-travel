@@ -492,6 +492,16 @@
 </style>
 </head>
 <body>
+<div id="pinGate" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#1B2430,#0F172A);display:flex;align-items:center;justify-content:center;padding:24px;">
+  <div style="width:100%;max-width:320px;background:#ffffff;border-radius:20px;padding:24px 20px;box-shadow:0 16px 40px rgba(0,0,0,0.35);text-align:center;">
+    <div style="font-size:28px;margin-bottom:8px;">🔒</div>
+    <div style="font-size:18px;font-weight:800;color:#111827;margin-bottom:4px;">중국 여행 전용앱</div>
+    <div style="font-size:12.5px;color:#6B7280;margin-bottom:16px;">접속 비밀번호를 입력해 주세요</div>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="비밀번호 입력" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #D1D5DB;border-radius:12px;font-size:16px;text-align:center;letter-spacing:3px;outline:none;margin-bottom:10px;" onkeydown="if(event.key==='Enter')unlockPinGate()">
+    <div id="pinErr" style="font-size:12px;color:#DC2626;min-height:18px;margin-bottom:8px;"></div>
+    <button type="button" onclick="unlockPinGate()" style="width:100%;padding:12px;border:none;border-radius:12px;background:#D93829;color:#ffffff;font-size:15px;font-weight:800;cursor:pointer;">확인</button>
+  </div>
+</div>
 
 <div class="wrap">
   <!-- HOME TAB -->
@@ -791,7 +801,36 @@
 <script>
 let RATE = 201.57;
 
-const APP_VERSION = "20261219-v46";
+const APP_VERSION = "20261219-v47";
+const PIN_HASH = "63d44c40bd958679013a4130ec5d8810702314ce09c0897429f040b35a264e1e";
+const PIN_STORAGE_KEY = "ct_unlock_v47";
+(function initPinGate() {
+  const gate = document.getElementById("pinGate");
+  if (!gate) return;
+  if (localStorage.getItem(PIN_STORAGE_KEY) === PIN_HASH) {
+    gate.style.display = "none";
+  }
+})();
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+async function unlockPinGate() {
+  const inp = document.getElementById("pinInput");
+  const err = document.getElementById("pinErr");
+  const val = (inp.value || "").trim();
+  if (!val) { err.textContent = "비밀번호를 입력해 주세요."; return; }
+  const h = await sha256Hex(val);
+  if (h === PIN_HASH) {
+    localStorage.setItem(PIN_STORAGE_KEY, PIN_HASH);
+    document.getElementById("pinGate").style.display = "none";
+    err.textContent = "";
+  } else {
+    err.textContent = "비밀번호가 맞지 않습니다.";
+    inp.value = "";
+    inp.focus();
+  }
+}
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
