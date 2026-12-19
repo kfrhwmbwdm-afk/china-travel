@@ -562,35 +562,39 @@
         <span class="ko">고덕지도</span>
         <span class="desc">길찾기 · 바로 열기</span>
       </a>
-      <button type="button" class="app-card" style="grid-column:1 / -1;background:linear-gradient(135deg,#10B981,#059669);border:none;cursor:pointer;text-align:left;" onclick="openCamTranslate()">
-        <span class="cn">AI 카메라 번역 · 메뉴판 · 간판</span>
-        <span class="ko">📷 찍으면 바로 한국어 번역</span>
-        <span class="desc">누르면 바로 카메라 실행 (제미나이 무료 키 1회 설정)</span>
+      <button type="button" class="app-card" style="grid-column:1 / -1;background:linear-gradient(135deg,#10B981,#059669);border:none;cursor:pointer;padding:11px 14px;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;" onclick="openCamTranslate()">
+        <div style="text-align:left;">
+          <div style="font-size:15px;font-weight:800;">📷 찍으면 바로 AI 번역</div>
+          <div style="font-size:11px;opacity:0.9;">메뉴판 · 간판 · 약품 즉시 번역</div>
+        </div>
+        <span style="font-size:12px;font-weight:800;background:rgba(255,255,255,0.22);padding:5px 10px;border-radius:999px;flex-shrink:0;">열기</span>
       </button>
-      <a class="app-card" style="background:linear-gradient(135deg,#4D6BFE,#2F49D1); grid-column: 1 / -1;" href="https://chat.deepseek.com/" target="_blank" rel="noopener">
-        <span class="cn">DeepSeek · 권장</span>
-        <span class="ko">딥시크 AI</span>
-        <span class="desc">중국 현지 와이파이에서도 안 막힘 · 현지 사용 권장</span>
+      <div style="grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+        <a class="app-card" style="background:linear-gradient(135deg,#4D6BFE,#2F49D1);padding:10px 9px;" href="https://chat.deepseek.com/" target="_blank" rel="noopener">
+          <span class="cn" style="font-size:12px;">딥시크 · 권장</span>
+          <span class="ko" style="font-size:13px;">DeepSeek</span>
+          <span class="desc" style="font-size:10px;">현지 와이파이 OK</span>
+        </a>
+        <a class="app-card" style="background:linear-gradient(135deg,#10A37F,#0D8A6B);padding:10px 9px;" href="https://chatgpt.com/" target="_blank" rel="noopener">
+          <span class="cn" style="font-size:12px;">OpenAI</span>
+          <span class="ko" style="font-size:13px;">챗지피티</span>
+          <span class="desc" style="font-size:10px;">로밍·eSIM 시</span>
+        </a>
+        <a class="app-card" style="background:linear-gradient(135deg,#4285F4,#8E44AD);padding:10px 9px;" href="https://gemini.google.com/" target="_blank" rel="noopener">
+          <span class="cn" style="font-size:12px;">Google</span>
+          <span class="ko" style="font-size:13px;">제미나이</span>
+          <span class="desc" style="font-size:10px;">로밍·eSIM 시</span>
+        </a>
+      </div>
+      <a class="app-card" style="background:linear-gradient(135deg,#0057E7,#0088FF);padding:11px 12px;" href="https://kr.trip.com/hotels/w/home?Allianceid=11742627&amp;SID=338557654&amp;trip_sub1=&amp;trip_sub3=D22262438" target="_blank" rel="noopener">
+        <span class="cn" style="font-size:13px;">Trip.com</span>
+        <span class="ko" style="font-size:13.5px;">🏨 트립닷컴 호텔</span>
+        <span class="desc" style="font-size:10.5px;">중국 호텔·무료취소</span>
       </a>
-      <a class="app-card" style="background:linear-gradient(135deg,#10A37F,#0D8A6B);" href="https://chatgpt.com/" target="_blank" rel="noopener">
-        <span class="cn">OpenAI</span>
-        <span class="ko">챗지피티</span>
-        <span class="desc">로밍·eSIM 시 사용</span>
-      </a>
-      <a class="app-card" style="background:linear-gradient(135deg,#4285F4,#8E44AD);" href="https://gemini.google.com/" target="_blank" rel="noopener">
-        <span class="cn">Google</span>
-        <span class="ko">제미나이</span>
-        <span class="desc">로밍·eSIM 시 사용</span>
-      </a>
-      <a class="app-card" style="grid-column:1 / -1;background:linear-gradient(135deg,#0057E7,#0088FF);" href="https://kr.trip.com/hotels/w/home?Allianceid=11742627&amp;SID=338557654&amp;trip_sub1=&amp;trip_sub3=D22262438" target="_blank" rel="noopener">
-        <span class="cn">Trip.com · 중국 호텔 추천</span>
-        <span class="ko">🏨 트립닷컴 호텔 예약</span>
-        <span class="desc">중국 현지 피드백 빠르고 무료취소가 가장 편합니다</span>
-      </a>
-      <a class="app-card" style="grid-column:1 / -1;background:linear-gradient(135deg,#FEE500,#FACC15);color:#191919;" href="https://open.kakao.com/o/sQiMzJ1i" target="_blank" rel="noopener">
-        <span class="cn" style="color:#3c1e1e;">KakaoTalk · 1:1 오픈채팅</span>
-        <span class="ko" style="color:#191919;">💬 중국여행 도우미 문의</span>
-        <span class="desc" style="color:#3c1e1e;">일정 · 앱 맞춤 세팅 · 여행 팁 편하게 물어보세요</span>
+      <a class="app-card" style="background:linear-gradient(135deg,#FEE500,#FACC15);color:#191919;padding:11px 12px;" href="https://open.kakao.com/o/sQiMzJ1i" target="_blank" rel="noopener">
+        <span class="cn" style="font-size:13px;color:#3c1e1e;">KakaoTalk</span>
+        <span class="ko" style="font-size:13.5px;color:#191919;">💬 도우미 문의</span>
+        <span class="desc" style="font-size:10.5px;color:#3c1e1e;">일정 · 앱 맞춤 문의</span>
       </a>
     </div>
 
@@ -773,7 +777,7 @@
 <script>
 let RATE = 201.57;
 
-const APP_VERSION = "20261219-v37";
+const APP_VERSION = "20261219-v38";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
