@@ -777,7 +777,7 @@
 <script>
 let RATE = 201.57;
 
-const APP_VERSION = "20261219-v40";
+const APP_VERSION = "20261219-v41";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
@@ -1619,7 +1619,7 @@ function handleCamTranslate(ev) {
   reader.onload = function(e) {
     const img = new Image();
     img.onload = function() {
-      const max = 880;
+      const max = 640;
       let w = img.width, h = img.height;
       if (w > max || h > max) {
         if (w > h) { h = Math.round(h * max / w); w = max; }
@@ -1628,7 +1628,7 @@ function handleCamTranslate(ev) {
       const cv = document.createElement("canvas");
       cv.width = w; cv.height = h;
       cv.getContext("2d").drawImage(img, 0, 0, w, h);
-      const dataUrl = cv.toDataURL("image/jpeg", 0.75);
+      const dataUrl = cv.toDataURL("image/jpeg", 0.68);
       const b64 = dataUrl.split(",")[1];
       const modal = document.getElementById("camTransModal");
       document.getElementById("camKeyArea").style.display = "none";
@@ -1657,7 +1657,7 @@ async function runGeminiVision(b64) {
   const key = getGeminiKey();
   const out = document.getElementById("camResultText");
   if (!key) { showCamModalKeySetup("API 키를 입력해 주세요."); return; }
-  const promptText = "이 사진 속 중국어 글자(메뉴판, 간판, 안내문, 약품 등)를 한국어로 자연스럽고 알기 쉽게 번역해 주세요. 메뉴판이면 메뉴명과 가격을 보기 좋게 정리하고, 핵심 안내나 주의사항이 있으면 한 줄로 요약해 주세요. 마크다운 기호(** 등) 없이 깔끔하게 적어 주세요.";
+  const promptText = "사진 속 중국어를 한국어로 핵심만 빠르고 간결하게 번역해 주세요. 메뉴판은 메뉴명과 가격만 정리하고, 마크다운 기호(** 등)는 쓰지 마세요.";
   async function tryModel(modelName, fastMode) {
     out.textContent = "🤖 빠르게 번역 중...\n(" + modelName + ")";
     const bodyObj = {
@@ -1666,10 +1666,11 @@ async function runGeminiVision(b64) {
           { text: promptText },
           { inline_data: { mime_type: "image/jpeg", data: b64 } }
         ]
-      }]
+      }],
+      generationConfig: { maxOutputTokens: 450 }
     };
     if (fastMode) {
-      bodyObj.generationConfig = { thinkingConfig: { thinkingBudget: 0 } };
+      bodyObj.generationConfig.thinkingConfig = { thinkingBudget: 0 };
     }
     const res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelName) + ":generateContent?key=" + encodeURIComponent(key), {
       method: "POST",
@@ -1705,7 +1706,7 @@ async function runGeminiVision(b64) {
           .filter(n => /^gemini-\d/i.test(n) && /flash/i.test(n) && !/omni|tts|audio|live|image|thinking|exp|robotics|computer|custom/i.test(n));
         if (found.length) {
           found.sort().reverse();
-          const prefOrder = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite"];
+          const prefOrder = ["gemini-2.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"];
           const ordered = [];
           for (const p of prefOrder) {
             if (found.includes(p)) ordered.push(p);
