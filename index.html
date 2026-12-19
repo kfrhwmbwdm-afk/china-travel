@@ -777,7 +777,7 @@
 <script>
 let RATE = 201.57;
 
-const APP_VERSION = "20261219-v38";
+const APP_VERSION = "20261219-v39";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
@@ -1694,7 +1694,7 @@ async function runGeminiVision(b64) {
       } catch (_) {}
     }
     out.textContent = "🤖 AI 연결 중...";
-    let candidates = ["gemini-3.8-flash", "gemini-2.5-flash"];
+    let candidates = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.0-flash"];
     try {
       const listRes = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(key), {}, 6000);
       if (listRes.ok) {
@@ -1702,16 +1702,23 @@ async function runGeminiVision(b64) {
         const found = (listData.models || [])
           .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
           .map(m => (m.name || "").replace(/^models\//, ""))
-          .filter(n => /gemini/i.test(n) && /flash/i.test(n) && !/tts|audio|live|image|thinking/i.test(n));
+          .filter(n => /^gemini-\d/i.test(n) && /flash/i.test(n) && !/omni|tts|audio|live|image|thinking|exp|robotics|computer|custom/i.test(n));
         if (found.length) {
           found.sort().reverse();
-          const pref = found.find(n => /3\.8-flash/.test(n));
-          candidates = pref ? [pref, ...found.filter(n => n !== pref)] : found;
+          const prefOrder = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite"];
+          const ordered = [];
+          for (const p of prefOrder) {
+            if (found.includes(p)) ordered.push(p);
+          }
+          for (const f of found) {
+            if (!ordered.includes(f)) ordered.push(f);
+          }
+          candidates = ordered;
         }
       }
     } catch (_) {}
     let lastErr = "";
-    for (const m of candidates.slice(0, 3)) {
+    for (const m of candidates.slice(0, 6)) {
       try {
         let r = await tryModel(m, true);
         if (!r.ok && r.status === 400) r = await tryModel(m, false);
