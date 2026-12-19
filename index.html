@@ -563,23 +563,6 @@
         <span class="desc">길찾기 · 바로 열기</span>
       </a>
       <div style="grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
-        <button type="button" class="app-card" style="background:linear-gradient(135deg,#10B981,#059669);border:none;cursor:pointer;padding:10px 9px;" onclick="openCamTranslate()">
-          <span class="cn" style="font-size:12px;">AI · 카메라</span>
-          <span class="ko" style="font-size:13px;">📷 사진 번역</span>
-          <span class="desc" style="font-size:10px;">메뉴판·간판 즉시</span>
-        </button>
-        <a class="app-card" style="background:linear-gradient(135deg,#0057E7,#0088FF);padding:10px 9px;" href="https://kr.trip.com/hotels/w/home?Allianceid=11742627&amp;SID=338557654&amp;trip_sub1=&amp;trip_sub3=D22262438" target="_blank" rel="noopener">
-          <span class="cn" style="font-size:12px;">Trip.com</span>
-          <span class="ko" style="font-size:13px;">🏨 호텔 예약</span>
-          <span class="desc" style="font-size:10px;">중국 호텔·무료취소</span>
-        </a>
-        <a class="app-card" style="background:linear-gradient(135deg,#FEE500,#FACC15);color:#191919;padding:10px 9px;" href="https://open.kakao.com/o/sQiMzJ1i" target="_blank" rel="noopener">
-          <span class="cn" style="font-size:12px;color:#3c1e1e;">KakaoTalk</span>
-          <span class="ko" style="font-size:13px;color:#191919;">💬 도우미</span>
-          <span class="desc" style="font-size:10px;color:#3c1e1e;">일정 · 앱 문의</span>
-        </a>
-      </div>
-      <div style="grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
         <a class="app-card" style="background:linear-gradient(135deg,#4D6BFE,#2F49D1);padding:10px 9px;" href="https://chat.deepseek.com/" target="_blank" rel="noopener">
           <span class="cn" style="font-size:12px;">딥시크 · 권장</span>
           <span class="ko" style="font-size:13px;">DeepSeek</span>
@@ -596,6 +579,16 @@
           <span class="desc" style="font-size:10px;">로밍·eSIM 시</span>
         </a>
       </div>
+      <a class="app-card" style="background:linear-gradient(135deg,#0057E7,#0088FF);padding:11px 12px;" href="https://kr.trip.com/hotels/w/home?Allianceid=11742627&amp;SID=338557654&amp;trip_sub1=&amp;trip_sub3=D22262438" target="_blank" rel="noopener">
+        <span class="cn" style="font-size:13px;">Trip.com</span>
+        <span class="ko" style="font-size:13.5px;">🏨 트립닷컴 호텔</span>
+        <span class="desc" style="font-size:10.5px;">중국 호텔·무료취소</span>
+      </a>
+      <a class="app-card" style="background:linear-gradient(135deg,#FEE500,#FACC15);color:#191919;padding:11px 12px;" href="https://open.kakao.com/o/sQiMzJ1i" target="_blank" rel="noopener">
+        <span class="cn" style="font-size:13px;color:#3c1e1e;">KakaoTalk</span>
+        <span class="ko" style="font-size:13.5px;color:#191919;">💬 도우미 문의</span>
+        <span class="desc" style="font-size:10.5px;color:#3c1e1e;">일정 · 앱 맞춤 문의</span>
+      </a>
     </div>
 
     <div class="sec-head">
@@ -652,10 +645,6 @@
 
   <!-- PHRASES TAB -->
   <section id="tab-phrases" class="tab-panel">
-    <div class="card" style="margin-bottom:12px;padding:12px;">
-      <div style="font-size:13px;font-weight:800;margin-bottom:8px;">📷 메뉴판 · 간판 AI 카메라 번역</div>
-      <button type="button" class="btn-red" style="width:100%;background:#059669;" onclick="openCamTranslate()">📷 카메라로 찍고 바로 번역하기</button>
-    </div>
     <div class="sec-head">
       <h2 class="sec-title">상황별 중국어 회화</h2>
       <span class="sec-badge">눌러서 크게 보여주기</span>
@@ -777,7 +766,7 @@
 <script>
 let RATE = 201.57;
 
-const APP_VERSION = "20261219-v41";
+const APP_VERSION = "20261219-v42";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
