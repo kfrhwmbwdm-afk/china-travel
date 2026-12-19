@@ -562,6 +562,16 @@
         <span class="ko">고덕지도</span>
         <span class="desc">길찾기 · 바로 열기</span>
       </a>
+      <a class="app-card" style="background:linear-gradient(135deg,#00D676,#00B862);" href="papago://camera">
+        <span class="cn">Papago · 카메라</span>
+        <span class="ko">📷 파파고 번역</span>
+        <span class="desc">메뉴판·간판 바로 찍기</span>
+      </a>
+      <a class="app-card" style="background:linear-gradient(135deg,#4285F4,#1967D2);" href="https://translate.google.com/?sl=zh-CN&amp;tl=ko&amp;op=images" target="_blank" rel="noopener">
+        <span class="cn">Google · 사진번역</span>
+        <span class="ko">🔍 구글 카메라</span>
+        <span class="desc">웹에서도 바로 사진 번역</span>
+      </a>
       <a class="app-card" style="background:linear-gradient(135deg,#4D6BFE,#2F49D1); grid-column: 1 / -1;" href="https://chat.deepseek.com/" target="_blank" rel="noopener">
         <span class="cn">DeepSeek · 권장</span>
         <span class="ko">딥시크 AI</span>
@@ -643,6 +653,13 @@
 
   <!-- PHRASES TAB -->
   <section id="tab-phrases" class="tab-panel">
+    <div class="card" style="margin-bottom:12px;padding:12px;">
+      <div style="font-size:13px;font-weight:800;margin-bottom:8px;">📷 메뉴판 · 간판 카메라 번역</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn-red" style="flex:1;text-align:center;text-decoration:none;background:#00B862;" href="papago://camera">📷 파파고 카메라</a>
+        <a class="btn-ghost" style="flex:1;text-align:center;text-decoration:none;" href="https://translate.google.com/?sl=zh-CN&amp;tl=ko&amp;op=images" target="_blank" rel="noopener">🔍 구글 사진번역</a>
+      </div>
+    </div>
     <div class="sec-head">
       <h2 class="sec-title">상황별 중국어 회화</h2>
       <span class="sec-badge">눌러서 크게 보여주기</span>
@@ -764,7 +781,7 @@
 <script>
 let RATE = 201.57;
 
-const APP_VERSION = "20261218-v31";
+const APP_VERSION = "20261219-v32";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
