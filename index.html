@@ -773,7 +773,7 @@
 <script>
 let RATE = 201.57;
 
-const APP_VERSION = "20261219-v33";
+const APP_VERSION = "20261219-v34";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
@@ -1602,9 +1602,11 @@ function saveGeminiKeyAndStart() {
   const val = document.getElementById("camGeminiKeyInput").value.trim();
   if (!val) { showToast("API 키를 붙여 넣어 주세요."); return; }
   localStorage.setItem("china_travel_gemini_key", val);
-  showToast("키가 저장됐어요! 이제 카메라를 열게요.");
-  document.getElementById("camTransModal").classList.remove("open");
-  setTimeout(() => document.getElementById("camTransInput").click(), 180);
+  showToast("키가 저장됐어요! 이제 카메라를 열어 주세요.");
+  document.getElementById("camKeyArea").style.display = "none";
+  document.getElementById("camPreviewWrap").style.display = "none";
+  document.getElementById("camResultArea").style.display = "block";
+  document.getElementById("camResultText").textContent = "✅ 제미나이 무료 키가 저장됐어요!\n아래 초록색 버튼을 누르면 바로 카메라가 켜집니다.";
 }
 function handleCamTranslate(ev) {
   const file = ev.target.files && ev.target.files[0];
@@ -1694,11 +1696,14 @@ const lastTab = sessionStorage.getItem("china_app_tab");
 if (lastTab && document.getElementById("tab-" + lastTab)) switchTab(lastTab);
 </script>
 <input type="file" id="camTransInput" accept="image/*" capture="environment" style="display:none" onchange="handleCamTranslate(event)">
-<div id="camTransModal" class="modal" onclick="if(event.target===this)closeCamModal()">
-  <div class="modal-box" style="max-height:85vh;overflow-y:auto;text-align:left;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-      <strong style="font-size:16px;">📷 AI 카메라 번역</strong>
-      <button type="button" class="btn-ghost" style="padding:4px 10px;font-size:12px;" onclick="showCamModalKeySetup('새 제미나이 API 키를 입력할 수 있어요.')">🔑 키 설정</button>
+<div id="camTransModal" class="modal-bg" onclick="if(event.target===this)closeCamModal()">
+  <div class="big-card" style="max-height:86vh;overflow-y:auto;text-align:left;padding:18px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;">
+      <strong style="font-size:17px;">📷 AI 카메라 번역</strong>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn-ghost" style="padding:5px 10px;font-size:12px;" onclick="showCamModalKeySetup('새 제미나이 API 키를 입력할 수 있어요.')">🔑 키 설정</button>
+        <button type="button" class="btn-dark" style="padding:5px 10px;font-size:12px;" onclick="closeCamModal()">✕</button>
+      </div>
     </div>
     <div id="camKeyArea" style="display:none;">
       <p id="camKeyMsg" style="font-size:13px;color:var(--red);font-weight:700;margin:0 0 8px;"></p>
@@ -1706,12 +1711,12 @@ if (lastTab && document.getElementById("tab-" + lastTab)) switchTab(lastTab);
         <strong>무료 키 1분 발급 방법</strong><br>
         1. 아래 <b>무료 키 받기</b> 눌러 구글 로그인<br>
         2. <b>Create API key</b> 눌러 복사<br>
-        3. 아래 칸에 붙여 넣고 <b>저장 후 카메라 열기</b> 클릭<br>
+        3. 아래 칸에 붙여 넣고 <b>저장</b> 클릭<br>
         <span style="color:var(--muted);font-size:12px;">* 내 폰에만 저장되며, 무료 등급으로 하루 수백 장까지 0원입니다.</span>
       </div>
       <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="btn-ghost" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px;">🔗 구글 무료 키 받기 (aistudio.google.com)</a>
       <input id="camGeminiKeyInput" class="input" placeholder="AIza... 로 시작하는 키 붙여넣기" style="margin-bottom:8px;">
-      <button type="button" class="btn-red" style="width:100%;background:#059669;" onclick="saveGeminiKeyAndStart()">저장 후 바로 카메라 열기</button>
+      <button type="button" class="btn-red" style="width:100%;background:#059669;" onclick="saveGeminiKeyAndStart()">키 저장하기</button>
     </div>
     <div id="camPreviewWrap" style="display:none;margin-bottom:10px;">
       <img id="camPreviewImg" style="width:100%;max-height:180px;object-fit:contain;border-radius:10px;background:#f1f5f9;">
@@ -1719,7 +1724,7 @@ if (lastTab && document.getElementById("tab-" + lastTab)) switchTab(lastTab);
     <div id="camResultArea" style="display:none;">
       <div id="camResultText" style="font-size:14px;line-height:1.65;white-space:pre-wrap;background:#f8fafc;padding:12px;border-radius:10px;margin-bottom:10px;user-select:text;-webkit-user-select:text;"></div>
       <div style="display:flex;gap:8px;">
-        <button type="button" class="btn-red" style="flex:1;background:#059669;" onclick="openCamTranslate()">🔄 다시 찍기</button>
+        <label for="camTransInput" class="btn-red" style="flex:1;background:#059669;text-align:center;cursor:pointer;">📷 카메라 열기</label>
         <button type="button" class="btn-dark" style="flex:1;" onclick="closeCamModal()">닫기</button>
       </div>
     </div>
