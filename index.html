@@ -475,6 +475,84 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+
+  /* Embassy contacts */
+  .emb-quick {
+    width: 100%; display: flex; align-items: center; gap: 10px;
+    background: var(--surface); color: var(--ink);
+    border: 1px solid rgba(216, 59, 45, 0.30); border-radius: 16px;
+    padding: 11px 13px; margin: -8px 0 18px;
+    box-shadow: var(--shadow); cursor: pointer; font-family: inherit; text-align: left;
+    min-height: 56px;
+  }
+  .emb-quick-ico { font-size: 23px; line-height: 1; flex-shrink: 0; }
+  .emb-quick-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .emb-quick-txt strong { font-size: 14px; font-weight: 800; letter-spacing: -0.2px; }
+  .emb-quick-txt small { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .emb-quick-go { flex-shrink: 0; font-size: 18px; font-weight: 900; color: var(--red); }
+
+  .emb-card { padding: 14px; }
+  .emb-hot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: var(--red-soft); border: 1px solid rgba(216, 59, 45, 0.25);
+    border-radius: 14px; padding: 12px; margin-bottom: 12px;
+  }
+  .emb-hot-title { font-size: 14.5px; font-weight: 800; }
+  .emb-hot-sub { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .emb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .emb-chip {
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+    border-radius: 999px; padding: 0 12px; min-height: 38px; font-size: 12.5px; font-weight: 800;
+    font-family: inherit; cursor: pointer;
+  }
+  .emb-chip.active { background: #D83B2D; border-color: #D83B2D; color: #fff; }
+  .emb-pane { display: none; }
+  .emb-pane.active { display: block; }
+  .emb-name-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 9px; }
+  .emb-city-tag {
+    display: inline-block; font-size: 11px; font-weight: 800;
+    padding: 3px 8px; border-radius: 7px; background: var(--red-soft); color: var(--red);
+  }
+  .emb-name { font-size: 15.5px; font-weight: 800; }
+  .emb-jur { width: 100%; font-size: 11px; color: var(--muted); font-weight: 700; margin-top: -3px; }
+  .emb-addr-row { display: flex; align-items: stretch; gap: 7px; margin-bottom: 9px; }
+  .emb-addr {
+    flex: 1; min-width: 0; background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 11px; padding: 10px 11px; font-size: 13.5px; font-weight: 700;
+    word-break: break-all; line-height: 1.45;
+  }
+  .emb-copy {
+    flex-shrink: 0; min-height: 44px; border: 1px solid var(--line); border-radius: 11px;
+    background: var(--surface-2); color: var(--ink); font-family: inherit;
+    font-size: 12.5px; font-weight: 800; padding: 0 11px; cursor: pointer; white-space: nowrap;
+  }
+  .emb-tels { display: flex; flex-wrap: wrap; gap: 7px; }
+  .emb-call {
+    display: inline-flex; align-items: center; gap: 5px; min-height: 44px;
+    padding: 0 13px; border-radius: 12px; text-decoration: none;
+    font-size: 13px; font-weight: 800; border: 1px solid var(--line);
+    background: var(--surface-2); color: var(--ink);
+  }
+  .emb-call-primary { background: #D83B2D; border-color: #D83B2D; color: #fff; }
+  .emb-call-emg { background: #FFF1F2; border-color: #FECDD3; color: #B91C1C; }
+  @media (prefers-color-scheme: dark) {
+    .emb-call-emg { background: rgba(240, 84, 70, 0.16); border-color: rgba(240, 84, 70, 0.45); color: #FCA5A5; }
+  }
+  .emb-tip { font-size: 11.5px; color: var(--muted); font-weight: 700; line-height: 1.5; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .emb-modal-card {
+    width: 100%; max-width: 520px; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--surface); color: var(--ink);
+    border-radius: 22px; padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    -webkit-overflow-scrolling: touch;
+  }
+  .emb-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .emb-modal-title { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+  .emb-modal-sub { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 3px; }
+  .emb-close {
+    width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--surface-2); color: var(--ink); font-size: 15px; font-weight: 800; cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -521,6 +599,15 @@
         <span>결제·환율</span>
       </button>
     </div>
+
+    <button type="button" class="emb-quick" onclick="openEmbModal()">
+      <span class="emb-quick-ico">🇰🇷</span>
+      <span class="emb-quick-txt">
+        <strong>한국 대사관 · 영사관 연락처</strong>
+        <small>중국 주요 도시 9곳 · 24시간 긴급전화</small>
+      </span>
+      <span class="emb-quick-go">›</span>
+    </button>
 
     <div class="sec-head">
       <h2 class="sec-title">앱 바로 열기</h2>
@@ -603,7 +690,22 @@
         * 일부 준비물 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
       </div>
     </div>
-    <div style="text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding:8px 0 4px;">개발자 : DUJUNG &amp; 85번 비서 · v50</div>
+    <div class="sec-head">
+      <h2 class="sec-title">🆘 한국 대사관 · 영사관 연락처</h2>
+      <span class="sec-badge">중국 주요 도시 9곳</span>
+    </div>
+    <div class="card emb-card">
+      <div class="emb-hot">
+        <div>
+          <div class="emb-hot-title">🇰🇷 외교부 영사안전콜센터</div>
+          <div class="emb-hot-sub">365일 24시간 · 해외 위급 상황 시</div>
+        </div>
+        <a class="emb-call emb-call-primary" href="tel:+82232100404">📞 +82-2-3210-0404</a>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.55;margin-bottom:10px;">베이징 대사관과 상하이·항저우, 칭다오, 광저우, 선양, 청두, 시안, 우한, 홍콩·마카오 총영사관의 전화번호와 중국어 주소를 모아 두었어요.</div>
+      <button type="button" class="btn-red" style="width:100%;min-height:44px;font-size:13.5px;" onclick="openEmbModal()">🇰🇷 대사관 · 영사관 전체 연락처 열기</button>
+    </div>
+    <div style="text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding:8px 0 4px;">개발자 : DUJUNG &amp; 85번 비서 · v51</div>
   </section>
 
   <!-- PLACES TAB -->
@@ -755,6 +857,169 @@
   </button>
 </nav>
 
+
+<!-- EMBASSY MODAL -->
+<div class="modal-bg" id="embModal" onclick="if(event.target===this)closeEmbModal()">
+  <div class="emb-modal-card" role="dialog" aria-modal="true" aria-labelledby="embModalTitle">
+    <div class="emb-modal-head">
+      <div>
+        <div class="emb-modal-title" id="embModalTitle">🆘 한국 대사관 · 영사관 연락처</div>
+        <div class="emb-modal-sub">중국 주요 도시 9곳 · 도시를 누르면 전화번호와 주소가 바뀌어요</div>
+      </div>
+      <button type="button" class="emb-close" aria-label="닫기" onclick="closeEmbModal()">✕</button>
+    </div>
+    <div class="emb-hot">
+      <div>
+        <div class="emb-hot-title">🇰🇷 외교부 영사안전콜센터</div>
+        <div class="emb-hot-sub">365일 24시간 · 해외 위급 상황 시</div>
+      </div>
+      <a class="emb-call emb-call-primary" href="tel:+82232100404">📞 +82-2-3210-0404</a>
+    </div>
+    <div class="emb-chips" aria-label="도시 선택">
+      <button type="button" class="emb-chip active" aria-pressed="true" onclick="showEmbassy(0)">베이징</button>
+      <button type="button" class="emb-chip" aria-pressed="false" onclick="showEmbassy(1)">상하이·항저우</button>
+      <button type="button" class="emb-chip" aria-pressed="false" onclick="showEmbassy(2)">칭다오</button>
+      <button type="button" class="emb-chip" aria-pressed="false" onclick="showEmbassy(3)">광저우</button>
+      <button type="button" class="emb-chip" aria-pressed="false" onclick="showEmbassy(4)">선양</button>
+      <button type="button" class="emb-chip" aria-pressed="false" onclick="showEmbassy(5)">청두</button>
+      <button type="button" class="emb-chip" aria-pressed="false" onclick="showEmbassy(6)">시안</button>
+      <button type="button" class="emb-chip" aria-pressed="false" onclick="showEmbassy(7)">우한</button>
+      <button type="button" class="emb-chip" aria-pressed="false" onclick="showEmbassy(8)">홍콩·마카오</button>
+    </div>
+    <div class="emb-panes">
+      <div class="emb-pane active">
+        <div class="emb-name-row">
+          <span class="emb-city-tag">베이징</span>
+          <span class="emb-name">주중국 대한민국 대사관</span>
+        </div>
+        <div class="emb-addr-row">
+          <div class="emb-addr">中国 北京市 朝阳区 第三使馆区 东方东路 20号</div>
+          <button type="button" class="emb-copy" onclick="copyText('中国 北京市 朝阳区 第三使馆区 东方东路 20号')">📋 복사</button>
+        </div>
+        <div class="emb-tels">
+          <a class="emb-call" href="tel:+861085310700">📞 대표 +86-10-8531-0700</a>
+          <a class="emb-call emb-call-emg" href="tel:+8618611730089">🚨 24시간 긴급 +86-186-1173-0089</a>
+        </div>
+      </div>
+      <div class="emb-pane">
+        <div class="emb-name-row">
+          <span class="emb-city-tag">상하이·항저우</span>
+          <span class="emb-name">주상하이 대한민국 총영사관</span>
+          <div class="emb-jur">상하이 · 항저우 · 절강성 관할</div>
+        </div>
+        <div class="emb-addr-row">
+          <div class="emb-addr">中国 上海市 万山路 60号</div>
+          <button type="button" class="emb-copy" onclick="copyText('中国 上海市 万山路 60号')">📋 복사</button>
+        </div>
+        <div class="emb-tels">
+          <a class="emb-call" href="tel:+862162955000">📞 대표 +86-21-6295-5000</a>
+          <a class="emb-call emb-call-emg" href="tel:+8613816509503">🚨 24시간 긴급 +86-138-1650-9503</a>
+        </div>
+      </div>
+      <div class="emb-pane">
+        <div class="emb-name-row">
+          <span class="emb-city-tag">칭다오</span>
+          <span class="emb-name">주칭다오 대한민국 총영사관</span>
+          <div class="emb-jur">칭다오 · 산동성 관할</div>
+        </div>
+        <div class="emb-addr-row">
+          <div class="emb-addr">中国 山东省 青岛市 城阳区 春阳路 88号</div>
+          <button type="button" class="emb-copy" onclick="copyText('中国 山东省 青岛市 城阳区 春阳路 88号')">📋 복사</button>
+        </div>
+        <div class="emb-tels">
+          <a class="emb-call" href="tel:+8653288976001">📞 대표 +86-532-8897-6001</a>
+          <a class="emb-call emb-call-emg" href="tel:+8618660265087">🚨 24시간 긴급 +86-186-6026-5087</a>
+        </div>
+      </div>
+      <div class="emb-pane">
+        <div class="emb-name-row">
+          <span class="emb-city-tag">광저우</span>
+          <span class="emb-name">주광저우 대한민국 총영사관</span>
+        </div>
+        <div class="emb-addr-row">
+          <div class="emb-addr">中国 广东省 广州市 海珠区 赤岗领事馆区 友邻三路 18号</div>
+          <button type="button" class="emb-copy" onclick="copyText('中国 广东省 广州市 海珠区 赤岗领事馆区 友邻三路 18号')">📋 복사</button>
+        </div>
+        <div class="emb-tels">
+          <a class="emb-call" href="tel:+862029192999">📞 대표 +86-20-2919-2999</a>
+          <a class="emb-call emb-call-emg" href="tel:+8613922473457">🚨 24시간 긴급 +86-139-2247-3457</a>
+        </div>
+      </div>
+      <div class="emb-pane">
+        <div class="emb-name-row">
+          <span class="emb-city-tag">선양</span>
+          <span class="emb-name">주선양 대한민국 총영사관</span>
+        </div>
+        <div class="emb-addr-row">
+          <div class="emb-addr">中国 辽宁省 沈阳市 和平区 南13纬路 37号</div>
+          <button type="button" class="emb-copy" onclick="copyText('中国 辽宁省 沈阳市 和平区 南13纬路 37号')">📋 복사</button>
+        </div>
+        <div class="emb-tels">
+          <a class="emb-call" href="tel:+862423853388">📞 대표 +86-24-2385-3388</a>
+          <a class="emb-call emb-call-emg" href="tel:+8613804006338">🚨 24시간 긴급 +86-138-0400-6338</a>
+        </div>
+      </div>
+      <div class="emb-pane">
+        <div class="emb-name-row">
+          <span class="emb-city-tag">청두</span>
+          <span class="emb-name">주청두 대한민국 총영사관</span>
+        </div>
+        <div class="emb-addr-row">
+          <div class="emb-addr">中国 四川省 成都市 东御街 18号 百扬大厦 14楼</div>
+          <button type="button" class="emb-copy" onclick="copyText('中国 四川省 成都市 东御街 18号 百扬大厦 14楼')">📋 복사</button>
+        </div>
+        <div class="emb-tels">
+          <a class="emb-call" href="tel:+862886165800">📞 대표 +86-28-8616-5800</a>
+          <a class="emb-call emb-call-emg" href="tel:+8613980956348">🚨 24시간 긴급 +86-139-8095-6348</a>
+        </div>
+      </div>
+      <div class="emb-pane">
+        <div class="emb-name-row">
+          <span class="emb-city-tag">시안</span>
+          <span class="emb-name">주시안 대한민국 총영사관</span>
+        </div>
+        <div class="emb-addr-row">
+          <div class="emb-addr">中国 陕西省 西安市 高新技术产业开发区 科技路 33号 国际商务中心 19层</div>
+          <button type="button" class="emb-copy" onclick="copyText('中国 陕西省 西安市 高新技术产业开发区 科技路 33号 国际商务中心 19层')">📋 복사</button>
+        </div>
+        <div class="emb-tels">
+          <a class="emb-call" href="tel:+862988351001">📞 대표 +86-29-8835-1001</a>
+          <a class="emb-call emb-call-emg" href="tel:+8618710910838">🚨 24시간 긴급 +86-187-1091-0838</a>
+        </div>
+      </div>
+      <div class="emb-pane">
+        <div class="emb-name-row">
+          <span class="emb-city-tag">우한</span>
+          <span class="emb-name">주우한 대한민국 총영사관</span>
+        </div>
+        <div class="emb-addr-row">
+          <div class="emb-addr">中国 湖北省 武汉市 江汉区 新华路 218号 浦发银行大厦 4楼</div>
+          <button type="button" class="emb-copy" onclick="copyText('中国 湖北省 武汉市 江汉区 新华路 218号 浦发银行大厦 4楼')">📋 복사</button>
+        </div>
+        <div class="emb-tels">
+          <a class="emb-call" href="tel:+862785561085">📞 대표 +86-27-8556-1085</a>
+          <a class="emb-call emb-call-emg" href="tel:+8615926241112">🚨 24시간 긴급 +86-159-2624-1112</a>
+        </div>
+      </div>
+      <div class="emb-pane">
+        <div class="emb-name-row">
+          <span class="emb-city-tag">홍콩·마카오</span>
+          <span class="emb-name">주홍콩 대한민국 총영사관</span>
+        </div>
+        <div class="emb-addr-row">
+          <div class="emb-addr">香港 金钟 夏悫道 16号 远东金融中心 5-6楼</div>
+          <button type="button" class="emb-copy" onclick="copyText('香港 金钟 夏悫道 16号 远东金融中心 5-6楼')">📋 복사</button>
+        </div>
+        <div class="emb-tels">
+          <a class="emb-call" href="tel:+85225294141">📞 대표 +852-2529-4141</a>
+          <a class="emb-call emb-call-emg" href="tel:+85297310092">🚨 24시간 긴급 +852-9731-0092</a>
+        </div>
+      </div>
+    </div>
+    <div class="emb-tip">💡 전화번호를 누르면 바로 전화 앱으로 연결돼요. 중국어 주소는 복사해서 택시 기사님·호텔 직원에게 보여주세요.</div>
+  </div>
+</div>
+
 <!-- BIG DISPLAY MODAL -->
 <div class="modal-bg" id="bigModal" onclick="if(event.target===this)closeBigModal()">
   <div class="big-card">
@@ -775,7 +1040,7 @@
 <script>
 let RATE = 201.57;
 
-const APP_VERSION = "20261221-v50";
+const APP_VERSION = "20261221-v51";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
@@ -1040,6 +1305,28 @@ function copyText(txt) {
   }
   ta.remove();
 }
+
+function openEmbModal() {
+  const m = document.getElementById("embModal");
+  if (!m) return;
+  m.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeEmbModal() {
+  const m = document.getElementById("embModal");
+  if (!m) return;
+  m.classList.remove("open");
+  document.body.style.overflow = "";
+}
+function showEmbassy(i) {
+  document.querySelectorAll("#embModal .emb-chip").forEach((b, idx) => {
+    const on = idx === i;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.querySelectorAll("#embModal .emb-pane").forEach((p, idx) => p.classList.toggle("active", idx === i));
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeEmbModal(); });
 
 function switchTab(name) {
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
