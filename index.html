@@ -182,6 +182,15 @@
   .app-card .cn { font-size: 19px; font-weight: 800; opacity: 0.95; }
   .app-card .ko { font-size: 14px; font-weight: 800; margin-top: 2px; }
   .app-card .desc { font-size: 11px; opacity: 0.88; }
+  .app-grid-sub {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (min-width: 560px) {
+    .app-grid-sub { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
 
   /* Card */
   .card {
@@ -466,43 +475,9 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  .lock-screen {
-    position: fixed; inset: 0; z-index: 200;
-    background: var(--bg);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 24px;
-  }
-  .lock-screen.hidden { display: none; }
-  .lock-box {
-    width: 100%; max-width: 340px; text-align: center;
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 24px; padding: 26px 20px; box-shadow: var(--shadow);
-  }
-  .pin-dots { display: flex; justify-content: center; gap: 14px; margin: 18px 0; }
-  .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--muted); }
-  .pin-dot.fill { background: var(--red); border-color: var(--red); }
-  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
-  .k-btn {
-    height: 54px; border-radius: 14px; border: 1px solid var(--line);
-    background: var(--surface-2); color: var(--ink);
-    font-size: 20px; font-weight: 800; cursor: pointer; font-family: inherit;
-  }
-  .k-btn:active { opacity: 0.7; }
-
 </style>
 </head>
 <body>
-<div id="pinGate" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#1B2430,#0F172A);display:flex;align-items:center;justify-content:center;padding:24px;">
-  <div style="width:100%;max-width:320px;background:#ffffff;border-radius:20px;padding:24px 20px;box-shadow:0 16px 40px rgba(0,0,0,0.35);text-align:center;">
-    <div style="font-size:28px;margin-bottom:8px;">🔒</div>
-    <div style="font-size:18px;font-weight:800;color:#111827;margin-bottom:4px;">중국 여행 전용앱</div>
-    <div style="font-size:12.5px;color:#6B7280;margin-bottom:16px;">접속 비밀번호를 입력해 주세요</div>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="비밀번호 입력" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #D1D5DB;border-radius:12px;font-size:16px;text-align:center;letter-spacing:3px;outline:none;margin-bottom:10px;" onkeydown="if(event.key==='Enter')unlockPinGate()">
-    <div id="pinErr" style="font-size:12px;color:#DC2626;min-height:18px;margin-bottom:8px;"></div>
-    <button type="button" onclick="unlockPinGate()" style="width:100%;padding:12px;border:none;border-radius:12px;background:#D93829;color:#ffffff;font-size:15px;font-weight:800;cursor:pointer;">확인</button>
-  </div>
-</div>
-
 <div class="wrap">
   <!-- HOME TAB -->
   <section id="tab-home" class="tab-panel active">
@@ -572,27 +547,22 @@
         <span class="ko">고덕지도</span>
         <span class="desc">길찾기 · 바로 열기</span>
       </a>
-      <a class="app-card" style="background:linear-gradient(135deg,#4285F4,#1967D2);" href="google://lens">
-        <span class="cn">Google Lens</span>
-        <span class="ko">🔍 구글 렌즈</span>
-        <span class="desc">카메라 · 번역 바로 열기</span>
-      </a>
-      <a class="app-card" style="background:linear-gradient(135deg,#34A853,#0F9D58);" href="googletranslate://">
-        <span class="cn">Translate</span>
-        <span class="ko">🌐 구글 번역</span>
-        <span class="desc">앱 바로 열기</span>
-      </a>
-      <a class="app-card" style="background:linear-gradient(135deg,#0057E7,#0088FF);" href="https://kr.trip.com/hotels/w/home?Allianceid=11742627&amp;SID=338557654&amp;trip_sub1=&amp;trip_sub3=D22262438" target="_blank" rel="noopener">
-        <span class="cn">Trip.com</span>
-        <span class="ko">🏨 트립닷컴 호텔</span>
-        <span class="desc">중국 호텔·무료취소</span>
-      </a>
-      <a class="app-card" style="background:linear-gradient(135deg,#FEE500,#FACC15);color:#191919;" href="https://open.kakao.com/o/sQiMzJ1i" target="_blank" rel="noopener">
-        <span class="cn" style="color:#3c1e1e;">KakaoTalk</span>
-        <span class="ko" style="color:#191919;">💬 도우미 문의</span>
-        <span class="desc" style="color:#3c1e1e;">일정 · 앱 맞춤 문의</span>
-      </a>
-      <div style="grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+      <div class="app-grid-sub">
+        <a class="app-card" style="background:linear-gradient(135deg,#4285F4,#1967D2);padding:10px 9px;" href="google://lens">
+          <span class="cn" style="font-size:12px;">Google Lens</span>
+          <span class="ko" style="font-size:13px;">🔍 구글 렌즈</span>
+          <span class="desc" style="font-size:10px;">카메라 · 번역 열기</span>
+        </a>
+        <a class="app-card" style="background:linear-gradient(135deg,#34A853,#0F9D58);padding:10px 9px;" href="googletranslate://">
+          <span class="cn" style="font-size:12px;">Translate</span>
+          <span class="ko" style="font-size:13px;">🌐 구글 번역</span>
+          <span class="desc" style="font-size:10px;">번역기 바로 열기</span>
+        </a>
+        <a class="app-card" style="background:linear-gradient(135deg,#0057E7,#0088FF);padding:10px 9px;" href="https://kr.trip.com/hotels/w/home?Allianceid=11742627&amp;SID=338557654&amp;trip_sub1=&amp;trip_sub3=D22262438" target="_blank" rel="noopener">
+          <span class="cn" style="font-size:12px;">Trip.com</span>
+          <span class="ko" style="font-size:13px;">🏨 트립닷컴</span>
+          <span class="desc" style="font-size:10px;">중국 호텔·무료취소</span>
+        </a>
         <a class="app-card" style="background:linear-gradient(135deg,#4D6BFE,#2F49D1);padding:10px 9px;" href="https://chat.deepseek.com/" target="_blank" rel="noopener">
           <span class="cn" style="font-size:12px;">딥시크 · 권장</span>
           <span class="ko" style="font-size:13px;">DeepSeek</span>
@@ -633,7 +603,7 @@
         * 일부 준비물 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
       </div>
     </div>
-    <div style="text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding:8px 0 4px;">개발자 : DUJUNG &amp; 85번 비서 · v30</div>
+    <div style="text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding:8px 0 4px;">개발자 : DUJUNG &amp; 85번 비서 · v50</div>
   </section>
 
   <!-- PLACES TAB -->
@@ -805,36 +775,7 @@
 <script>
 let RATE = 201.57;
 
-const APP_VERSION = "20261219-v49";
-const PIN_HASH = "63d44c40bd958679013a4130ec5d8810702314ce09c0897429f040b35a264e1e";
-const PIN_STORAGE_KEY = "ct_unlock_v47";
-(function initPinGate() {
-  const gate = document.getElementById("pinGate");
-  if (!gate) return;
-  if (localStorage.getItem(PIN_STORAGE_KEY) === PIN_HASH) {
-    gate.style.display = "none";
-  }
-})();
-async function sha256Hex(str) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-}
-async function unlockPinGate() {
-  const inp = document.getElementById("pinInput");
-  const err = document.getElementById("pinErr");
-  const val = (inp.value || "").trim();
-  if (!val) { err.textContent = "비밀번호를 입력해 주세요."; return; }
-  const h = await sha256Hex(val);
-  if (h === PIN_HASH) {
-    localStorage.setItem(PIN_STORAGE_KEY, PIN_HASH);
-    document.getElementById("pinGate").style.display = "none";
-    err.textContent = "";
-  } else {
-    err.textContent = "비밀번호가 맞지 않습니다.";
-    inp.value = "";
-    inp.focus();
-  }
-}
+const APP_VERSION = "20261221-v50";
 (async () => {
   try {
     if (location.hostname.endsWith("github.io")) {
