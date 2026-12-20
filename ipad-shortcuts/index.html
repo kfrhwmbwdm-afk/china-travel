@@ -155,7 +155,7 @@ h1{
 .row{
   display:flex; align-items:center; flex-wrap:wrap;
   column-gap:.55em; row-gap:.15em;
-  font-size:clamp(13px, .38vw + 1.35vmin, 18px);
+  font-size:clamp(13px, .35vw + 1.55vmin, 18px);
   line-height:1.22; min-width:0;
 }
 .keys{display:flex; align-items:center; gap:.26em; flex:none}
@@ -176,7 +176,7 @@ kbd{
 }
 .plus,.slash{color:var(--plus); font-weight:800; font-size:.82em; flex:none}
 .slash{margin:0 -.05em}
-.desc{flex:1 1 9em; min-width:0; font-weight:650; color:var(--ink)}
+.desc{flex:1 1 9em; min-width:0; font-weight:650; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere}
 .desc .note{font-weight:600; color:var(--note); font-size:.86em; white-space:nowrap}
 /* ── tip ── */
 .card.tip{
@@ -201,6 +201,7 @@ kbd{
 }
 .tip p{
   margin:0; min-width:0; line-height:1.35; font-weight:600; color:var(--ink);
+  word-break:keep-all; overflow-wrap:anywhere;
   font-size:clamp(12.5px, .35vw + 1.25vmin, 17px);
 }
 .tip p b{font-weight:800; color:var(--s4)}
